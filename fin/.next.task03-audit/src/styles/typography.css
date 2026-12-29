@@ -1,0 +1,69 @@
+body {
+  font: 400 1rem / 1.5 var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:where(h1, h2, h3, h4, .display-xl, .display-lg, .feature-heading) {
+  color: var(--heading);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Linear interpolation between 320px and 1440px, with rem endpoints. */
+h1, .display-xl {
+  font-size: clamp(2.75rem, 2.035714rem + 3.571429vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.display-lg {
+  font-size: clamp(2.5rem, 2.071429rem + 2.142857vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 1.892857rem + 1.785714vw, 3.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: clamp(1.75rem, 1.464286rem + 1.428571vw, 2.75rem);
+  line-height: 1.2;
+}
+
+h4 {
+  font-size: clamp(1.5rem, 1.357143rem + 0.714286vw, 2rem);
+  line-height: 1.25;
+}
+
+.feature-heading {
+  font-size: clamp(1.25rem, 1.178571rem + 0.357143vw, 1.5rem);
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+}
+
+.editorial-emphasis {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+.body-large { font-size: clamp(1.125rem, 1.089286rem + 0.178571vw, 1.25rem); }
+.type-label, .type-caption, .type-eyebrow {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+.type-label { font: 500 0.875rem / 1.25rem var(--font-geist-sans), system-ui, sans-serif; }
+.type-caption, .type-eyebrow { font-size: 0.75rem; line-height: 1rem; }
+.type-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; }
+.tabular-figures { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.workspace .page-outline h1 {
+  font-size: clamp(1.5rem, 1.428571rem + 0.357143vw, 1.75rem);
+}
+.workspace .page-outline h2 {
+  font-size: clamp(1.125rem, 1.089286rem + 0.178571vw, 1.25rem);
+}

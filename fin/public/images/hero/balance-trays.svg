@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="wall">
+      <stop stop-color="#416d57"/>
+      <stop offset=".47" stop-color="#254c3b"/>
+      <stop offset=".54" stop-color="#16372a"/>
+      <stop offset="1" stop-color="#10291f"/>
+    </linearGradient>
+    <linearGradient id="lip" x2=".8" y2="1">
+      <stop stop-color="#91b29c"/>
+      <stop offset=".43" stop-color="#527e65"/>
+      <stop offset="1" stop-color="#294f3d"/>
+    </linearGradient>
+    <linearGradient id="well" x2=".3" y2="1">
+      <stop stop-color="#0b231b"/>
+      <stop offset="1" stop-color="#345d48"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="1" y2=".6">
+      <stop stop-color="#244b3b"/>
+      <stop offset=".55" stop-color="#416a52"/>
+      <stop offset="1" stop-color="#305642"/>
+    </linearGradient>
+    <linearGradient id="copper" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="590">
+      <stop stop-color="#b56a40"/>
+      <stop offset=".23" stop-color="#efbe95"/>
+      <stop offset=".34" stop-color="#ce8452"/>
+      <stop offset=".7" stop-color="#974b2d"/>
+      <stop offset=".83" stop-color="#e3a578"/>
+      <stop offset="1" stop-color="#bc7144"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#04120c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#04120c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="tray">
+      <path fill="url(#wall)" d="M-236 0v63q0 12 20 22l194 97q22 11 44 0l194-97q20-10 20-22V0Z"/>
+      <path fill="none" stroke="#628770" stroke-opacity=".36" d="M-235 59q0 12 20 22l194 97q21 10 42 0l194-97q20-10 20-22"/>
+      <path fill="url(#lip)" d="M-216-15l194-97q22-11 44 0l194 97q40 20 0 40L22 122q-22 11-44 0l-194-97q-40-20 0-40"/>
+      <path fill="none" stroke="#a9cbb3" stroke-opacity=".6" stroke-width="2" d="M-235 9q-4-13 19-24l194-97q22-11 44 0l194 97"/>
+      <path fill="url(#well)" d="M-190-9l172-86q18-9 36 0l172 86q28 14 0 28L18 105q-18 9-36 0l-172-86q-28-14 0-28"/>
+      <path fill="url(#floor)" d="M-180 24l162-81q18-9 36 0l162 81-162 81q-18 9-36 0Z"/>
+      <path fill="none" stroke="#87b19a" stroke-opacity=".54" stroke-width="2" d="M-190 19l172 86q18 9 36 0l172-86"/>
+      <path fill="none" stroke="#b3cfbd" stroke-opacity=".45" d="M-216 25l194 97q22 11 44 0l194-97"/>
+    </g>
+    <path id="run" d="M1342 295l-140 70q-26 13-26 43v104q0 26-24 38l-103 52"/>
+  </defs>
+  <ellipse cx="1240" cy="703" rx="344" ry="139" fill="url(#shade)"/>
+  <ellipse cx="1350" cy="443" rx="240" ry="124" fill="url(#shade)"/>
+  <use href="#tray" x="1128" y="562"/>
+  <use href="#tray" x="1302" y="284"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#run" transform="translate(6 9)" stroke="#0b2118" stroke-width="37" opacity=".55"/>
+    <use href="#run" transform="translate(0 5)" stroke="#713a23" stroke-width="32"/>
+    <use href="#run" stroke="#f0c39f" stroke-width="32"/>
+    <use href="#run" stroke="url(#copper)" stroke-width="28"/>
+    <use href="#run" transform="translate(-10 -3)" stroke="#ffe0bf" stroke-opacity=".5" stroke-width="2"/>
+    <use href="#run" transform="translate(10 3)" stroke="#713a23" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+</svg>

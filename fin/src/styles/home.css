@@ -1,0 +1,163 @@
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-dark);
+  padding-block-end: var(--space-8);
+}
+
+/* The right half of the wide SVG becomes a high-set 4:5 still life.
+   Only the illustration is cropped; the text remains in normal flow. */
+.hero-art {
+  position: relative;
+  width: min(90%, 25rem);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-art img {
+  position: absolute;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  right: 0;
+  top: -10%;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 54%, var(--surface-dark) 73%);
+}
+
+.hero-grid {
+  margin-block-start: max(-8rem, -30vw);
+  align-items: center;
+}
+
+.hero-copy {
+  grid-column: 1 / -1;
+  max-width: 45rem;
+}
+
+.hero-copy .type-eyebrow,
+.hero-copy .editorial-emphasis { color: var(--text-accent); }
+
+.hero-copy h1 { margin-block: var(--space-4) var(--space-5); }
+.hero-copy .body-large { max-width: 32.5rem; color: var(--text-secondary); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  justify-content: center;
+  align-items: center;
+  margin-block-start: var(--space-6);
+}
+
+.hero-actions .ui-button { width: 100%; }
+.hero-actions > a:not(.ui-button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  text-underline-offset: 0.3em;
+}
+
+.hero-actions > a:not(.ui-button):hover { color: var(--text-accent); }
+
+.home-evidence { padding-block: var(--space-5); background: var(--background); }
+.snapshot-panel {
+  background: var(--surface);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.snapshot-panel h2 {
+  margin-block-end: var(--space-4);
+  color: var(--text-secondary);
+  text-wrap: initial;
+}
+
+.snapshot-metric { grid-column: 1 / -1; min-width: 0; }
+.snapshot-metric + .snapshot-metric {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: var(--space-4);
+}
+
+.snapshot-metric .type-label { color: var(--text-secondary); }
+.snapshot-metric dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin-block-start: var(--space-1);
+  color: var(--heading);
+  font-size: clamp(2rem, 1.5rem + 1.111vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.snapshot-metric dd span { letter-spacing: normal; }
+
+@media (max-width: 47.999rem) and (max-height: 40rem) {
+  .hero-art { width: min(72%, 12rem); }
+  .hero-grid { margin-block-start: calc(-1 * var(--space-9)); }
+  .hero-copy h1 { margin-block: var(--space-3) var(--space-4); }
+  .hero-actions { margin-block-start: var(--space-4); }
+}
+
+@media (min-width: 48rem) {
+  .home-hero { padding-block-end: 0; }
+  .hero-grid {
+    margin-block-start: 0;
+    min-height: 42.5rem;
+    padding-block: var(--space-9);
+  }
+  .hero-copy { grid-column: span 5; }
+  .hero-actions { justify-content: start; }
+  .hero-actions .ui-button { width: auto; }
+
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    width: min(100%, 100rem);
+    aspect-ratio: auto;
+  }
+  .hero-art img { width: 86%; top: 50%; transform: translateY(-50%); }
+  .hero-art::after {
+    background: linear-gradient(to right,
+      color-mix(in srgb, var(--surface-dark) 98%, transparent) 0%,
+      color-mix(in srgb, var(--surface-dark) 85%, transparent) 35%,
+      color-mix(in srgb, var(--surface-dark) 25%, transparent) 75%,
+      transparent 100%);
+  }
+
+  .snapshot-metric { grid-column: span 3; }
+  .snapshot-metric:last-child { grid-column: span 2; }
+  .snapshot-metric + .snapshot-metric {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border);
+    padding-block-start: 0;
+    padding-inline-start: var(--space-4);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .snapshot-metric dd { flex-direction: column; }
+}
+
+@media (min-width: 64rem) {
+  .hero-grid {
+    min-height: clamp(47.5rem, 56vw, 52.5rem);
+    padding-block: var(--space-10);
+  }
+  .hero-copy { grid-column: span 7; }
+  .hero-art img { width: 96%; }
+  .snapshot-metric, .snapshot-metric:last-child { grid-column: span 4; }
+  .snapshot-metric + .snapshot-metric { padding-inline-start: var(--space-5); }
+}

@@ -1,0 +1,38 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(marketing)/layout,_N_T_/(marketing)/explore/layout,_N_T_/(marketing)/explore/page,_N_T_/explore"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/!KG1hcmtldGluZyk/explore/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a4fa419874a1b2b4dcbfcb6112eb157ffc1278e94a1251b0376557707b72e719/$/explore",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(marketing)/explore/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../.next.task03-audit/src/app/%28workspace%29/app/loading.tsx"],"sourcesContent":["export default function Loading() {\n  return <p role=\"status\">Loading demo page…</p>;\n}\r\n"],"names":["Loading","role"],"mappings":"iCAAe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEC,KAAK,kBAAS,sBAC1B"}},
+    {"offset": {"line": 0, "column": 153}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 160}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 188}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

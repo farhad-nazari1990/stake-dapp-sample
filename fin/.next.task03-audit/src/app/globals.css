@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/utilities.css";
+@import "../styles/typography.css";
+@import "../styles/layout.css";
+@import "../styles/motion.css";
+
+:root, [data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+@layer base {
+  body, [data-theme] { color: var(--foreground); background-color: var(--background); }
+}
+
+a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  scroll-margin-block: var(--space-4);
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

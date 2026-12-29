@@ -1,0 +1,3 @@
+module.exports=[87649,a=>{"use strict";var b=a.i(87924),c=a.i(38246);let d="/";a.s(["default",0,function({reset:a}){return(0,b.jsxs)("section",{className:"page-outline",children:[(0,b.jsx)("h1",{children:"The demo page could not load"}),(0,b.jsx)("p",{children:"Try again or leave the demo."}),(0,b.jsx)("button",{className:"primary-link",type:"button",onClick:a,children:"Try again"}),(0,b.jsx)("p",{children:(0,b.jsx)(c.default,{href:d,children:"Exit demo"})})]})}],87649)}];
+
+//# sourceMappingURL=_next_task03-audit_src_app_%28workspace%29_app_error_tsx_161dg859y2sm5._.js.map

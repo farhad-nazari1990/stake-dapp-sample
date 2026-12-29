@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../.next.task03-audit/src/components/layout/container.tsx"],"sourcesContent":["import type { ComponentPropsWithoutRef } from \"react\";\n\ntype ContainerProps = ComponentPropsWithoutRef<\"div\"> & {\n  width?: \"default\" | \"narrow\" | \"prose\";\n};\n\nexport function Container({ width = \"default\", className, ...props }: ContainerProps) {\n  return (\n    <div\n      {...props}\n      className={[\"site-container\", className].filter(Boolean).join(\" \")}\n      data-width={width}\n    />\n  );\n}\r\n"],"names":["Container","width","className","props","filter","Boolean","join"],"mappings":"2BAMO,SAASA,AAAU,OAAEC,EAAQ,SAAS,WAAEC,CAAS,CAAE,GAAGC,EAAuB,EAClF,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CACE,GAAGA,CAAK,CACTD,UAAW,CAAC,iBAAkBA,EAAU,CAACE,MAAM,CAACC,SAASC,IAAI,CAAC,KAC9D,aAAYL,GAGlB"}},
+    {"offset": {"line": 0, "column": 218}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

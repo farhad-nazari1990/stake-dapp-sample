@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../.next.task03-audit/src/app/not-found.tsx"],"sourcesContent":["import Link from \"next/link\";\nimport { destinations } from \"@/content/routes\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"site-container page-outline\">\n      <h1>Page not found</h1>\n      <p>This address does not match a Forest Ledger page.</p>\n      <Link href={destinations.home.path}>{destinations.home.label}</Link>\n    </main>\n  );\n}\r\n"],"names":["NotFound","className","href","home","path","label"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CAAKC,UAAU,wCACd,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAG,mBACJ,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,UAAE,sDACH,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CAACC,KAAM,EAAA,CAAY,CAACC,IAAI,CAACC,IAAI,UAAG,EAAA,CAAY,CAACD,IAAI,CAACE,KAAK,KAGlE"}},
+    {"offset": {"line": 0, "column": 378}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 408}, "map": {"version":3,"sources":["../../../../../node_modules/next/src/server/route-modules/app-page/vendored/rsc/react-server-dom-turbopack-server.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-rsc']!.ReactServerDOMTurbopackServer\n"],"names":["module","exports","require","vendored","ReactServerDOMTurbopackServer"],"mappings":"AAAAA,EAAOC,OAAO,CACZC,EAAQ,CAAA,CAAA,IAAA,GACRC,QAAQ,CAAC,YAAY,CAAEC,6BAA6B","ignoreList":[0]}},
+    {"offset": {"line": 0, "column": 481}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 488}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 516}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

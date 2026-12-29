@@ -1,0 +1,39 @@
+{
+  "status": 404,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dev/layout,_N_T_/dev/specimen/layout,_N_T_/dev/specimen/page,_N_T_/dev/specimen"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/dev/specimen/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/4f3532945d797ce390efada614b377fae7a7f34244a8226821ebd48e09e19c8a/$/dev/specimen",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dev/specimen/page"
+    },
+    "isFallback": false
+  }
+}
