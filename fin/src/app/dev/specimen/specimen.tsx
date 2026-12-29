@@ -3,8 +3,13 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { PortalProbe } from "./portal-probe";
 import { PrimitiveFixture } from "./primitive-fixture";
+import { SeriesChart } from "@/components/charts/series-chart";
+import { illustrativeHistory } from "@/content/illustrative-history";
+import { compareSeries } from "@/features/portfolio/series";
 
 export function Specimen() {
+  const [first, second] = illustrativeHistory();
+  const comparison = compareSeries(first, second.filter(({ date }) => date !== "2024-12-15"), "2024-12-31", "1M");
   return (
     <main>
       <Section theme="light" aria-labelledby="specimen-heading">
@@ -27,6 +32,7 @@ export function Specimen() {
             </div>
           </div>
           <PrimitiveFixture id="light-primitives" />
+          <SeriesChart state="ready" data={comparison} interactive />
         </div>
       </Section>
       <Section theme="dark" spacing="spacious" width="narrow" aria-labelledby="dark-heading" id="dark-specimen">
@@ -42,6 +48,11 @@ export function Specimen() {
             <PortalProbe label="Open nested light preview" />
           </div>
           <PrimitiveFixture id="dark-primitives" />
+          <SeriesChart state="stale" data={comparison} />
+          <SeriesChart state="loading" />
+          <SeriesChart state="unavailable" />
+          <SeriesChart state="error" />
+          <SeriesChart state="ready" data={{ rows: [], period: null }} />
         </div>
       </Section>
       <Section spacing="compact" width="prose" aria-labelledby="measure-heading" id="measure-section">

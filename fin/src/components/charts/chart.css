@@ -1,0 +1,59 @@
+.index-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.index-chart figcaption { display: grid; gap: var(--space-2); }
+.index-legend, .index-dates { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.index-legend { font-weight: 500; }
+.index-frame {
+  --plot-height: clamp(12rem, 28vw, 18rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr);
+  gap: var(--space-2);
+  font: 400 0.75rem/1.3 var(--font-geist-sans), system-ui, sans-serif;
+  color: var(--text-secondary);
+}
+.index-dates { grid-area: 2 / 2; justify-content: space-between; }
+.index-controls { grid-area: 3 / 2; font-size: 1rem; color: var(--foreground); }
+.index-guide {
+  position: absolute;
+  grid-area: 1 / 2;
+  inset: 0 var(--space-1);
+  pointer-events: none;
+}
+.index-guide span { position: absolute; height: 100%; border-left: 1px solid var(--foreground); }
+.index-scale { display: flex; flex-direction: column; justify-content: space-between; }
+.index-plot, .index-loading .ui-skeleton { height: var(--plot-height, clamp(12rem, 28vw, 18rem)); }
+.index-plot { position: relative; margin-inline: var(--space-1); }
+.index-plot svg { position: absolute; fill: none; overflow: visible; }
+.index-plot i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  background: var(--chart-1);
+  border-radius: var(--radius-full);
+}
+.index-plot i[data-series="second"] {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--chart-2);
+}
+.index-inspector input { width: 100%; min-height: 2.75rem; accent-color: var(--border-interactive); }
+.index-inspector output {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+.index-table { overflow: auto; max-height: 20rem; }
+.index-table table { width: 100%; white-space: nowrap; }
+.index-table :is(th, td) { padding: var(--space-2); text-align: right; border-bottom: 1px solid var(--border); }
+.index-table th:first-child { text-align: left; }

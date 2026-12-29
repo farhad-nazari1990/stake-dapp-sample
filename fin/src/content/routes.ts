@@ -39,23 +39,27 @@ export const destinations = {
   settings: { path: "/app/settings", label: "Simulation settings" },
 } as const satisfies Record<string, Destination>;
 
+export const homeSections = {
+  introduction: { id: "introduction", heading: "A position explained", text: "Available units, staked units and rewards represent different parts of a demo position.",
+    links: [{ path: "/products", label: "How deposits work" }] },
+  performance: { id: "performance", heading: "Compare illustrative scenarios", text: "An illustrative index is separate from your demo balance.",
+    links: [{ path: "/explore", label: "Explore scenarios" }] },
+  provenance: { id: "provenance", heading: "Where the data comes from", text: "The FIN scenario uses fictional units, not live market data.",
+    links: [{ path: "/docs", anchor: "data", label: "Read the data definitions" }] },
+  walkthrough: { id: "walkthrough", heading: "Deposit, review, receipt", text: "Review a proposed balance change before confirming. A receipt records the outcome." },
+  showcase: { id: "showcase", heading: "Explore the workspace", text: "Start with a position, an action or its activity history.",
+    links: [{ path: "/app/portfolio", label: "Portfolio" }, { path: "/app/earn", label: "Earn" }, destinations.activity] },
+  trust: { id: "trust", heading: "What a simulation can show", text: "The demo describes how actions change fictional balances, not how investments perform." },
+  faq: { id: "faq", heading: "Frequently asked questions", text: "What to know before opening the demo.",
+    links: [{ path: "/docs", anchor: "limitations", label: "Read the demo limitations" }] },
+} as const satisfies Record<string, Section>;
+
 export const routes: readonly Route[] = [
   {
     slug: "home", published: true, path: "/", title: "See where your stake goes.",
     intro: "Follow a simulated deposit from your available balance to your activity history.",
     primary: destinations.demo, evidence: ["simulation-scope"],
-    sections: [
-      { id: "introduction", heading: "A position explained", text: "Available units, staked units and rewards represent different parts of a demo position.",
-        links: [{ path: "/products", label: "How deposits work" }] },
-      { id: "performance", heading: "Compare illustrative scenarios", text: "An illustrative index is separate from your demo balance.",
-        links: [{ path: "/explore", label: "Explore scenarios" }] },
-      { id: "provenance", heading: "Where the data comes from", text: "The FIN scenario uses fictional units, not live market data." },
-      { id: "walkthrough", heading: "Deposit, review, receipt", text: "Review a proposed balance change before confirming. A receipt records the outcome." },
-      { id: "showcase", heading: "Explore the workspace", text: "Start with a position, an action or its activity history.",
-        links: [{ path: "/app/portfolio", label: "Portfolio" }, { path: "/app/earn", label: "Earn" }, destinations.activity] },
-      { id: "trust", heading: "What a simulation can show", text: "The demo describes how actions change fictional balances, not how investments perform." },
-      { id: "faq", heading: "Frequently asked questions", text: "What to know before opening the demo." },
-    ],
+    sections: Object.values(homeSections),
   },
   {
     slug: "products", published: true, path: "/products", title: "How deposits work",

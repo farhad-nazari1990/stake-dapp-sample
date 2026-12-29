@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test test/content.test.ts",
+    "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
