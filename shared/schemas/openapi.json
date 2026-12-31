@@ -1,0 +1,2875 @@
+{
+  "components": {
+    "schemas": {
+      "Activity": {
+        "properties": {
+          "amountRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Amountraw",
+            "type": "string"
+          },
+          "block": {
+            "title": "Block",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "logIndex": {
+            "title": "Logindex",
+            "type": "integer"
+          },
+          "poolId": {
+            "anyOf": [
+              {
+                "enum": [
+                  "flexible",
+                  "locked"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poolid"
+          },
+          "positionId": {
+            "anyOf": [
+              {
+                "pattern": "^(0|[1-9][0-9]*)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Positionid"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "txHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Txhash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "poolId",
+          "positionId",
+          "txHash",
+          "logIndex",
+          "block",
+          "amountRaw",
+          "timestamp"
+        ],
+        "title": "Activity",
+        "type": "object"
+      },
+      "AdminOverview": {
+        "properties": {
+          "activeStakers": {
+            "title": "Activestakers",
+            "type": "integer"
+          },
+          "cumulativeStakers": {
+            "title": "Cumulativestakers",
+            "type": "integer"
+          },
+          "pools": {
+            "items": {
+              "$ref": "#/components/schemas/PoolView"
+            },
+            "title": "Pools",
+            "type": "array"
+          },
+          "sync": {
+            "$ref": "#/components/schemas/Sync"
+          }
+        },
+        "required": [
+          "sync",
+          "pools",
+          "activeStakers",
+          "cumulativeStakers"
+        ],
+        "title": "AdminOverview",
+        "type": "object"
+      },
+      "Balances": {
+        "properties": {
+          "availableRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Availableraw",
+            "type": "string"
+          },
+          "claimableReferralRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Claimablereferralraw",
+            "type": "string"
+          },
+          "claimableRewardsRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Claimablerewardsraw",
+            "type": "string"
+          },
+          "stakedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakedraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "availableRaw",
+          "stakedRaw",
+          "claimableRewardsRaw",
+          "claimableReferralRaw"
+        ],
+        "title": "Balances",
+        "type": "object"
+      },
+      "Budget": {
+        "properties": {
+          "referralFundedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referralfundedraw",
+            "type": "string"
+          },
+          "referralOutstandingRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referraloutstandingraw",
+            "type": "string"
+          },
+          "referralPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referralpaidraw",
+            "type": "string"
+          },
+          "stakingFundedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakingfundedraw",
+            "type": "string"
+          },
+          "stakingPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakingpaidraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stakingFundedRaw",
+          "stakingPaidRaw",
+          "referralFundedRaw",
+          "referralPaidRaw",
+          "referralOutstandingRaw"
+        ],
+        "title": "Budget",
+        "type": "object"
+      },
+      "Daily": {
+        "properties": {
+          "activeUsers": {
+            "title": "Activeusers",
+            "type": "integer"
+          },
+          "carriedForward": {
+            "title": "Carriedforward",
+            "type": "boolean"
+          },
+          "cumulativeUsers": {
+            "title": "Cumulativeusers",
+            "type": "integer"
+          },
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "grossDepositsRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Grossdepositsraw",
+            "type": "string"
+          },
+          "grossWithdrawalsRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Grosswithdrawalsraw",
+            "type": "string"
+          },
+          "netFlowRaw": {
+            "pattern": "^(0|-?[1-9][0-9]*)$",
+            "title": "Netflowraw",
+            "type": "string"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "principalRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Principalraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "principalRaw",
+          "grossDepositsRaw",
+          "grossWithdrawalsRaw",
+          "netFlowRaw",
+          "activeUsers",
+          "cumulativeUsers",
+          "partial",
+          "carriedForward"
+        ],
+        "title": "Daily",
+        "type": "object"
+      },
+      "Envelope_AdminOverview_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdminOverview"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[AdminOverview]",
+        "type": "object"
+      },
+      "Envelope_History_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/History"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[History]",
+        "type": "object"
+      },
+      "Envelope_Overview_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Overview"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Overview]",
+        "type": "object"
+      },
+      "Envelope_Page_Activity__": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Page_Activity_"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Page[Activity]]",
+        "type": "object"
+      },
+      "Envelope_Page_PositionView__": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Page_PositionView_"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Page[PositionView]]",
+        "type": "object"
+      },
+      "Envelope_Performance_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Performance"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Performance]",
+        "type": "object"
+      },
+      "Envelope_Points_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Points"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Points]",
+        "type": "object"
+      },
+      "Envelope_PoolView_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PoolView"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[PoolView]",
+        "type": "object"
+      },
+      "Envelope_Portfolio_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Portfolio"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Portfolio]",
+        "type": "object"
+      },
+      "Envelope_Referrals_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Referrals"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Referrals]",
+        "type": "object"
+      },
+      "Envelope_Sync_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Sync"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[Sync]",
+        "type": "object"
+      },
+      "Envelope_list_PoolView__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PoolView"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[list[PoolView]]",
+        "type": "object"
+      },
+      "Envelope_list_Rewards__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Rewards"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[list[Rewards]]",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable",
+          "requestId"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "enum": [
+              "live",
+              "ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "History": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Daily"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "range": {
+            "enum": [
+              "7D",
+              "30D",
+              "90D",
+              "ALL"
+            ],
+            "title": "Range",
+            "type": "string"
+          },
+          "series": {
+            "enum": [
+              "protocol",
+              "flexible",
+              "locked"
+            ],
+            "title": "Series",
+            "type": "string"
+          }
+        },
+        "required": [
+          "series",
+          "range",
+          "items",
+          "nextCursor"
+        ],
+        "title": "History",
+        "type": "object"
+      },
+      "IndexPoint": {
+        "properties": {
+          "effectiveAprBps": {
+            "title": "Effectiveaprbps",
+            "type": "integer"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^[0-9]+\\.[0-9]{8}$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "value",
+          "effectiveAprBps"
+        ],
+        "title": "IndexPoint",
+        "type": "object"
+      },
+      "Meta": {
+        "properties": {
+          "blockHash": {
+            "anyOf": [
+              {
+                "pattern": "^0x[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blockhash"
+          },
+          "chainId": {
+            "title": "Chainid",
+            "type": "integer"
+          },
+          "consistency": {
+            "default": "indexed",
+            "enum": [
+              "indexed",
+              "pinned"
+            ],
+            "title": "Consistency",
+            "type": "string"
+          },
+          "dataAsOf": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataasof"
+          },
+          "deploymentVersion": {
+            "title": "Deploymentversion",
+            "type": "integer"
+          },
+          "indexedBlock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indexedblock"
+          },
+          "isStale": {
+            "title": "Isstale",
+            "type": "boolean"
+          },
+          "mode": {
+            "const": "indexed",
+            "default": "indexed",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chainId",
+          "deploymentVersion",
+          "indexedBlock",
+          "blockHash",
+          "dataAsOf",
+          "isStale"
+        ],
+        "title": "Meta",
+        "type": "object"
+      },
+      "Overview": {
+        "properties": {
+          "activeStakers": {
+            "title": "Activestakers",
+            "type": "integer"
+          },
+          "cumulativeStakers": {
+            "title": "Cumulativestakers",
+            "type": "integer"
+          },
+          "fromBlock": {
+            "title": "Fromblock",
+            "type": "integer"
+          },
+          "principalTvlRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Principaltvlraw",
+            "type": "string"
+          },
+          "referralPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referralpaidraw",
+            "type": "string"
+          },
+          "stakingPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakingpaidraw",
+            "type": "string"
+          },
+          "throughBlock": {
+            "title": "Throughblock",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "principalTvlRaw",
+          "activeStakers",
+          "cumulativeStakers",
+          "stakingPaidRaw",
+          "referralPaidRaw",
+          "fromBlock",
+          "throughBlock"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
+      "Page_Activity_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Activity"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "Page[Activity]",
+        "type": "object"
+      },
+      "Page_PositionView_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PositionView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "Page[PositionView]",
+        "type": "object"
+      },
+      "Performance": {
+        "properties": {
+          "base": {
+            "const": 100,
+            "default": 100,
+            "title": "Base",
+            "type": "integer"
+          },
+          "baseTimestamp": {
+            "format": "date-time",
+            "title": "Basetimestamp",
+            "type": "string"
+          },
+          "model": {
+            "const": "simple-interest",
+            "default": "simple-interest",
+            "title": "Model",
+            "type": "string"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "pools": {
+            "items": {
+              "$ref": "#/components/schemas/PerformancePool"
+            },
+            "title": "Pools",
+            "type": "array"
+          },
+          "range": {
+            "enum": [
+              "7D",
+              "30D",
+              "90D",
+              "ALL"
+            ],
+            "title": "Range",
+            "type": "string"
+          }
+        },
+        "required": [
+          "baseTimestamp",
+          "range",
+          "pools",
+          "nextCursor"
+        ],
+        "title": "Performance",
+        "type": "object"
+      },
+      "PerformancePool": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IndexPoint"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "poolId": {
+            "enum": [
+              "flexible",
+              "locked"
+            ],
+            "title": "Poolid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poolId",
+          "items"
+        ],
+        "title": "PerformancePool",
+        "type": "object"
+      },
+      "Points": {
+        "properties": {
+          "fixedPoints": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Fixedpoints",
+            "type": "string"
+          },
+          "principalSecondsRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Principalsecondsraw",
+            "type": "string"
+          },
+          "timePoints": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Timepoints",
+            "type": "string"
+          },
+          "totalPoints": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Totalpoints",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "wallet": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Wallet",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet",
+          "fixedPoints",
+          "principalSecondsRaw",
+          "timePoints",
+          "totalPoints"
+        ],
+        "title": "Points",
+        "type": "object"
+      },
+      "PoolView": {
+        "properties": {
+          "activePositionCount": {
+            "title": "Activepositioncount",
+            "type": "integer"
+          },
+          "address": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Address",
+            "type": "string"
+          },
+          "aprBps": {
+            "title": "Aprbps",
+            "type": "integer"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Budget"
+          },
+          "capacityRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Capacityraw",
+            "type": "string"
+          },
+          "capacityRemainingRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Capacityremainingraw",
+            "type": "string"
+          },
+          "currentAprBps": {
+            "title": "Currentaprbps",
+            "type": "integer"
+          },
+          "depositsPaused": {
+            "title": "Depositspaused",
+            "type": "boolean"
+          },
+          "lockDuration": {
+            "title": "Lockduration",
+            "type": "integer"
+          },
+          "maxActivePositions": {
+            "title": "Maxactivepositions",
+            "type": "integer"
+          },
+          "minStakeRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Minstakeraw",
+            "type": "string"
+          },
+          "poolId": {
+            "enum": [
+              "flexible",
+              "locked"
+            ],
+            "title": "Poolid",
+            "type": "string"
+          },
+          "referralBps": {
+            "title": "Referralbps",
+            "type": "integer"
+          },
+          "rewardEnd": {
+            "format": "date-time",
+            "title": "Rewardend",
+            "type": "string"
+          },
+          "rewardStart": {
+            "format": "date-time",
+            "title": "Rewardstart",
+            "type": "string"
+          },
+          "stakedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakedraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poolId",
+          "address",
+          "aprBps",
+          "currentAprBps",
+          "referralBps",
+          "minStakeRaw",
+          "capacityRaw",
+          "stakedRaw",
+          "capacityRemainingRaw",
+          "lockDuration",
+          "rewardStart",
+          "rewardEnd",
+          "maxActivePositions",
+          "activePositionCount",
+          "depositsPaused",
+          "budget"
+        ],
+        "title": "PoolView",
+        "type": "object"
+      },
+      "Portfolio": {
+        "properties": {
+          "activePositionCount": {
+            "title": "Activepositioncount",
+            "type": "integer"
+          },
+          "balances": {
+            "$ref": "#/components/schemas/Balances"
+          },
+          "positionCount": {
+            "title": "Positioncount",
+            "type": "integer"
+          },
+          "token": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Token",
+            "type": "string"
+          },
+          "wallet": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Wallet",
+            "type": "string"
+          },
+          "weightedAprBps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weightedaprbps"
+          }
+        },
+        "required": [
+          "wallet",
+          "token",
+          "balances",
+          "positionCount",
+          "activePositionCount",
+          "weightedAprBps"
+        ],
+        "title": "Portfolio",
+        "type": "object"
+      },
+      "PositionView": {
+        "properties": {
+          "earnedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Earnedraw",
+            "type": "string"
+          },
+          "openedAt": {
+            "format": "date-time",
+            "title": "Openedat",
+            "type": "string"
+          },
+          "poolId": {
+            "enum": [
+              "flexible",
+              "locked"
+            ],
+            "title": "Poolid",
+            "type": "string"
+          },
+          "positionId": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Positionid",
+            "type": "string"
+          },
+          "principalRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Principalraw",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "LOCKED",
+              "ACTIVE",
+              "CLOSED",
+              "SETTLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unlockAt": {
+            "format": "date-time",
+            "title": "Unlockat",
+            "type": "string"
+          },
+          "withdrawableRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Withdrawableraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poolId",
+          "positionId",
+          "principalRaw",
+          "earnedRaw",
+          "withdrawableRaw",
+          "openedAt",
+          "unlockAt",
+          "status"
+        ],
+        "title": "PositionView",
+        "type": "object"
+      },
+      "ReferralPool": {
+        "properties": {
+          "earnedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Earnedraw",
+            "type": "string"
+          },
+          "grossReferredDepositsRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Grossreferreddepositsraw",
+            "type": "string"
+          },
+          "outstandingRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Outstandingraw",
+            "type": "string"
+          },
+          "paidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Paidraw",
+            "type": "string"
+          },
+          "poolId": {
+            "enum": [
+              "flexible",
+              "locked"
+            ],
+            "title": "Poolid",
+            "type": "string"
+          },
+          "referredTvlRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referredtvlraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poolId",
+          "grossReferredDepositsRaw",
+          "referredTvlRaw",
+          "earnedRaw",
+          "paidRaw",
+          "outstandingRaw"
+        ],
+        "title": "ReferralPool",
+        "type": "object"
+      },
+      "Referrals": {
+        "properties": {
+          "activeReferrals": {
+            "title": "Activereferrals",
+            "type": "integer"
+          },
+          "directUsers": {
+            "title": "Directusers",
+            "type": "integer"
+          },
+          "pools": {
+            "items": {
+              "$ref": "#/components/schemas/ReferralPool"
+            },
+            "title": "Pools",
+            "type": "array"
+          },
+          "referrer": {
+            "anyOf": [
+              {
+                "pattern": "^0x[0-9a-f]{40}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referrer"
+          }
+        },
+        "required": [
+          "referrer",
+          "directUsers",
+          "activeReferrals",
+          "pools"
+        ],
+        "title": "Referrals",
+        "type": "object"
+      },
+      "Rewards": {
+        "properties": {
+          "poolId": {
+            "enum": [
+              "flexible",
+              "locked"
+            ],
+            "title": "Poolid",
+            "type": "string"
+          },
+          "referralPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referralpaidraw",
+            "type": "string"
+          },
+          "referralUnclaimedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Referralunclaimedraw",
+            "type": "string"
+          },
+          "stakingPaidRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakingpaidraw",
+            "type": "string"
+          },
+          "stakingUnclaimedRaw": {
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "title": "Stakingunclaimedraw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poolId",
+          "stakingPaidRaw",
+          "stakingUnclaimedRaw",
+          "referralPaidRaw",
+          "referralUnclaimedRaw"
+        ],
+        "title": "Rewards",
+        "type": "object"
+      },
+      "Sync": {
+        "properties": {
+          "dataAsOf": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataasof"
+          },
+          "degradedReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degradedreason"
+          },
+          "head": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Head"
+          },
+          "indexedBlock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indexedblock"
+          },
+          "indexedHash": {
+            "anyOf": [
+              {
+                "pattern": "^0x[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indexedhash"
+          },
+          "lag": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lag"
+          },
+          "lastSuccessfulPoll": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastsuccessfulpoll"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "reconciled": {
+            "title": "Reconciled",
+            "type": "boolean"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "head",
+          "indexedBlock",
+          "indexedHash",
+          "lag",
+          "lastSuccessfulPoll",
+          "dataAsOf",
+          "degradedReason",
+          "reconciled",
+          "ready",
+          "stale"
+        ],
+        "title": "Sync",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "FIN read API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/admin/overview": {
+      "get": {
+        "operationId": "adminOverview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminOverview_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Admin Overview"
+      }
+    },
+    "/api/v1/analytics/performance": {
+      "get": {
+        "operationId": "analyticsPerformance",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "default": "30D",
+              "enum": [
+                "7D",
+                "30D",
+                "90D",
+                "ALL"
+              ],
+              "title": "Range",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Performance_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Performance"
+      }
+    },
+    "/api/v1/analytics/tvl": {
+      "get": {
+        "operationId": "analyticsTvl",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "default": "30D",
+              "enum": [
+                "7D",
+                "30D",
+                "90D",
+                "ALL"
+              ],
+              "title": "Range",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_History_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Tvl"
+      }
+    },
+    "/api/v1/pools": {
+      "get": {
+        "operationId": "listPools",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_PoolView__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Pools"
+      }
+    },
+    "/api/v1/pools/{poolId}": {
+      "get": {
+        "operationId": "getPool",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "poolId",
+            "required": true,
+            "schema": {
+              "title": "Poolid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_PoolView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Pool"
+      }
+    },
+    "/api/v1/pools/{poolId}/history": {
+      "get": {
+        "operationId": "poolHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "poolId",
+            "required": true,
+            "schema": {
+              "title": "Poolid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "default": "30D",
+              "enum": [
+                "7D",
+                "30D",
+                "90D",
+                "ALL"
+              ],
+              "title": "Range",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_History_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Pool History"
+      }
+    },
+    "/api/v1/protocol/overview": {
+      "get": {
+        "operationId": "protocolOverview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Overview_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Overview"
+      }
+    },
+    "/api/v1/system/status": {
+      "get": {
+        "operationId": "systemStatus",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Sync_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Sync"
+      }
+    },
+    "/api/v1/system/sync": {
+      "get": {
+        "operationId": "systemSync",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Sync_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Sync"
+      }
+    },
+    "/api/v1/users/{address}/activity": {
+      "get": {
+        "operationId": "userActivity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pool",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "flexible",
+                    "locked"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pool"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Staked",
+                    "Withdrawn",
+                    "RewardClaimed",
+                    "ReferralRewardAccrued",
+                    "ReferralRewardClaimed",
+                    "FaucetClaimed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_Activity__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Activity"
+      }
+    },
+    "/api/v1/users/{address}/activity.csv": {
+      "get": {
+        "operationId": "userActivityCsv",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pool",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "flexible",
+                    "locked"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pool"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Staked",
+                    "Withdrawn",
+                    "RewardClaimed",
+                    "ReferralRewardAccrued",
+                    "ReferralRewardClaimed",
+                    "FaucetClaimed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Activity Csv"
+      }
+    },
+    "/api/v1/users/{address}/points": {
+      "get": {
+        "operationId": "userPoints",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Points_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Points"
+      }
+    },
+    "/api/v1/users/{address}/portfolio": {
+      "get": {
+        "operationId": "userPortfolio",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Portfolio_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Portfolio"
+      }
+    },
+    "/api/v1/users/{address}/positions": {
+      "get": {
+        "operationId": "userPositions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pool",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "flexible",
+                    "locked"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pool"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Page_PositionView__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Positions"
+      }
+    },
+    "/api/v1/users/{address}/referrals": {
+      "get": {
+        "operationId": "userReferrals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Referrals_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Referrals"
+      }
+    },
+    "/api/v1/users/{address}/rewards": {
+      "get": {
+        "operationId": "userRewards",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "required": true,
+            "schema": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Address",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_Rewards__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "User Rewards"
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "healthLive",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Live"
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "healthReady",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Ready"
+      }
+    }
+  }
+}

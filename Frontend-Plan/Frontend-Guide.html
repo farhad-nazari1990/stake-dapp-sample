@@ -1,0 +1,435 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Forest & Copper | نقشه اجرا</title><style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f5ef;color:#10231d;font:16px/2 Tahoma,Arial,sans-serif}main,header>div{max-width:980px;margin:auto;padding:24px}header{background:#10231d;color:#f7f5ef}small{color:#ebc19f;letter-spacing:2px}h1{font-size:clamp(24px,4vw,42px);margin:10px 0}button{font:inherit;cursor:pointer;border:1px solid #234c3b;border-radius:12px;padding:6px 16px;color:#234c3b;background:white;margin:4px}button[aria-pressed=true],article button{background:#234c3b;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Arial;direction:ltr;text-align:left}details,article{background:white;margin:12px 0;padding:16px 22px;border-radius:20px;border:1px solid #d5d6cc}summary{cursor:pointer;font-weight:bold}b{color:#9b512b}h3{margin:0}nav{position:sticky;top:0;background:#f7f5ef;padding:8px 0;border-bottom:1px solid #d5d6cc}#tokens{font:13px/1.5 monospace}p{white-space:pre-line}article button{font-size:14px}a{color:#286049}</style><header><div><small>DEEP FOREST & COPPER</small><h1>نقشهٔ اجرای فرانت‌اند</h1>دو مسیر مستقل با یک سیستم طراحی مشترک</div></header><main><p>پوشهٔ frontend-plan را در ریشهٔ مخزن کنار src قرار دهید. اگر پروژه تازه است، همین پوشه برای شروع کافی است. فایل راهنما را در مرورگر باز کنید و یک مسیر را انتخاب کنید. پرامپت هر مرحله را به ایجنت دارای دسترسی به مخزن بدهید. بعد از بررسی نتیجه به مرحله بعد بروید. انتخاب مسیر را در میانه کار تغییر ندهید.
+
+برای کاهش مصرف توکن، فایل اصلی فارسی را در هر پیام نفرستید. مرجع مشترک، سند مسیر و فایل توکن در بسته موجودند. اگر فقط از چت استفاده می‌کنید، در شروع گفت‌وگو CORE.md و سند مسیر را پیوست کنید. متن فایل مرحله را مستقیماً بفرستید و فایل‌های مرتبط و نتیجه آزمون مرحله قبل را همراه آن بدهید. در مرحله ۰۳ فایل CSS و در مرحله ۱۱ چک‌لیست QA را اضافه کنید.
+
+در پروژه موجود، نشانی‌ها و قابلیت‌های سالم حفظ می‌شوند. نام محصول مالی، واحد DEMO، متن‌ها و ساختار صفحات پیشنهادی هستند. برای سایت شخصی، تأیید نمونه‌کارها، راه ارتباطی و دامنه پیش از انتشار لازم است.</p><nav><button onclick="choose('FIN')" id="FIN">محصول مالی</button><button onclick="choose('B2B')" id="B2B">سایت شخصی</button></nav><details data-scope="all" ><summary>معماری، درخت فایل‌ها و استانداردها · CORE.md</summary><pre id="CORE"># Shared engineering contract
+
+Use exactly one profile from FIN.md or B2B.md. The profile names, URLs, English copy and fixtures are design decisions for missing inputs. Preserve established product facts, working URLs, integrations and user edits in an existing repository. No production deployment, real transfers or sending external messages. Work in the current repo. Follow its instructions. Inspect only relevant code, use its package manager and lockfile, and implement the assigned task end to end. Do not regenerate unrelated pages or output whole files in chat. Record deviations and missing inputs in docs/frontend-status.md. Never claim checks you did not run.
+
+## Ownership and dependency direction
+
+Next.js App Router, strict TypeScript, Tailwind with semantic CSS variables, next/font, selected shadcn/ui source backed by Radix where useful, Lucide outlines. Choose compatible versions from repo, pin a lockfile for a new project. Prefer native controls and CSS. Recharts only for interactive analysis, loaded on demand. No default Redux, Zustand, Query, Web3 SDK, 3D engine, animation library, CMS or backend. Add a dependency only for a concrete unmet need. For a small contact form use native validation plus shared parsing. Keep installed equivalents if suitable.
+
+    frontend-plan/                    portable brief, excluded from runtime
+    src/
+      app/
+        layout.tsx                    html, lang=en, font variables, base metadata
+        globals.css                   imports only + reset and base elements
+        error.tsx | not-found.tsx     recovery and relevant navigation
+        robots.ts | sitemap.ts | icon.svg
+        (marketing)/layout.tsx        skip link, header, main, footer
+        (marketing)/page.tsx          server composition, section IDs
+        (marketing)/...               selected public routes only
+        (workspace)/app/              FIN only, explicit URL prefix
+          layout.tsx | page.tsx | loading.tsx | error.tsx
+          portfolio/ | earn/ | explore/ | settings/
+      styles/
+        tokens.css | typography.css | layout.css | motion.css
+      components/
+        ui/                           button, link-button, input, field, badge, card,
+                                      tabs, tooltip, accordion, drawer, dialog,
+                                      skeleton, empty-state, error-state, status
+        layout/                       container, section, site-header, mobile-nav,
+                                      footer, workspace-shell, sidebar
+        marketing/                    hero, evidence-strip, introduction, comparison,
+                                      feature-showcase, trust-grid, faq, closing-cta
+        charts/                       chart-frame, series-chart, data-table
+        dashboard/                    metric, activity-list, amount-field
+      content/                        site, navigation, home, faq, profile records
+      features/                       domain modules specified in profile
+      lib/                            format, links, metadata, validation
+      assets/fonts/                   only for local licensed files
+    public/images/                    hero, products, illustrations
+    tests/                            unit, components, e2e, visual
+    docs/                             frontend-status, wireframes, evidence, qa
+
+Each route directory owns page.tsx. Use server pages to select content and compose sections. Sections consume props. Features own business rules and use UI and pure helpers. UI never imports features, routes or page copy. Keep one implementation of each primitive. No empty scaffolding. Keep client boundaries at interactive leaves or the smallest stateful provider. No browser globals during server render. Use stable IDs and deterministic initial markup. Route/search params own shareable selection, local state owns temporary edits, derived values stay derived. Back and Forward must restore selection. Keep user inputs out of URLs and logs.
+
+## Visual specification
+
+An original restrained editorial identity. One focal point per section. Large normal-weight headings, crisp product evidence, warm negative space. Avoid floating card walls, fake badges, neon, glow, grain over text, gradients on CTAs and decorative crypto coins. Copper roughly 5–10% visual weight. Use tokens.css as the canonical foundation. Map Tailwind and shadcn roles to it without overwriting it. Root light, local data-theme=&quot;dark&quot; on forest sections. Scope portalled elements to their trigger theme. Explicitly reset inherited roles for light islands inside dark sections. Never put white on the copper primary. Use stronger semantic foregrounds where measured contrast requires it.
+
+Type, mobile → desktop in px, implement in rem with fluid interpolation. Manrope display XL 44→84/1.05 tracking −.035em, L 40→64/1.1, H2 36→56/1.14 −.03em, H3 28→44/1.2, H4 24→32/1.25, feature 20→24/1.33 −.02em. Weight 400 or 500. Instrument Serif italic 400 −.015em for one short marketing phrase. Geist body large 18→20/1.5, body 16/24, label 14/20 medium, caption 12/16, uppercase eyebrow .08em. Tabular figures. No serif in controls or data. Self-host only used weights and scripts. Prefer next/font/local if files supplied. Preserve usable system fallbacks.
+
+1440 reference, max 1200, narrow 1104, prose 640–720. Under 768 use 4 columns, 16 gaps and 20 sides. At 768 use 8 columns, 24 gaps and 24 sides. At 1024 use 12 columns. Check 320/480/640/768/1024/1280/1536 transitions. Section padding 64–80 mobile and 96–160 desktop, default 120. Heading to content 40–64. Use the 4px scale in tokens. Border first, forest shadows sparingly. Radius 8 tooltip, 12 app controls, 24 cards/dialogs, pill marketing CTA. Only interactive cards hover.
+
+Header sticky 80 desktop and 64 mobile, 24–32 nav gaps, 44 CTA. Dark at homepage top, opaque light after hero, light on inner pages, solid mobile drawer. Anchor offsets account for header. Hero desktop target 760–840, min 680 with natural growth. Full forest base, image focus 75% center, forest overlay at 0/35/75/100% with opacity .98/.85/.25/0, left text ≤720, description ≤520. Mobile stack with top visual focus 65%, bottom forest fade, full-width action, no fixed crop of copy. Evidence panel 24 padding and radius, figures 32–40, labels 12–14. Use a solid fallback for translucent surfaces.
+
+Button heights 32/40/48/56–64, horizontal padding 12/16/24/24–32. Aim for 44px hit areas even on compact controls. Inputs 44–48 high with 12–16 inset, visible labels and associated help. Use interactive border when the field needs an outline. Icons 14–16 inline, 16–20 action, 20 nav, 24 feature in 48–56 tile, 1.5–2 stroke. Focus visible immediately. Hover 120–160ms, tooltip 150–200, tabs 180–240, accordion/dialog 200–300, optional reveal 400–600, hero 500–800. Prefer opacity/transform. Never hide critical copy pending JS. Disable nonessential motion and chart animation for reduced motion.
+
+## Evidence and verification
+
+Each public claim has a source record with label, provenance, date when known, scope and approval. Suppress unsupported figures, partners, reviews, guarantees, audit and performance claims. Label synthetic data at point of use. No invented addresses, legal terms or contacts. Never ship a nonfunctional CTA. Provide explicit unavailable states or a working alternative. One h1 and main, keyboard paths, named controls, visible unobscured focus, escape and focus return, meaningful alt or empty decorative alt. WCAG 2.2 AA target, measured 4.5:1 normal, 3:1 large and applicable UI. No color-only meaning. Test both themes and actual overlays.
+
+Every task ends with relevant checks and a short status entry listing changed scope, tests run, unresolved gaps and next task. Fix regressions before advancing. Keep response under 150 words unless troubleshooting requires more.
+</pre></details><details data-scope="FIN" open><summary>نقشه صفحات و وضعیت‌های محصول مالی · FIN.md</summary><pre id="FIN"># FIN · Staking product prototype
+
+English LTR, working name Forest Ledger, replace centrally. Visitors evaluating a staking interface should understand the flow and try it without funds. This is a frontend simulation, with no chain calls, real wallets, signing, authentication or account storage. Persistent “Simulation · No real funds” inside workspace. Use fictional DEMO units. No indexable investment promises.
+
+## Public routes and wireframes in reading order
+
+- / — Evaluate → Open demo /app. Header Products, Explore, About, Open demo. Forest hero “See where your stake goes.” with “stake” italic, supporting line “Follow a simulated deposit from your available balance to your activity history.” Secondary text link /products. Bottom strip shows available, staked and rewards from one clearly marked example snapshot. Ivory introduction, centered 360px actual position preview with two small explanations each side (balance, units, activity, status). Forest 900 performance block 5/7 copy and simulated index chart linked to /explore. Limestone provenance band explains the scenario instead of invented customers. Ivory feature walkthrough in three steps. Forest 800 tabbed showcase Portfolio / Earn / Activity with matching read-only previews and deep links. Ivory connected 2×2 trust grid (simulation boundary, data origin, review, history), limestone FAQ on demo, fees, reset and limitations. Forest closing CTA and footer.
+- /products — Understand → Try a deposit /app/earn?mode=deposit. Intro, deposit → review → receipt walkthrough, paired before/after balances from the same reducer, withdrawal constraints, limitations, FAQ link.
+- /explore — Compare → Inspect scenario /app/explore. Public readable comparison, same dates and index basis, source, assumptions and limitations. No workspace chrome.
+- /about — Establish provenance → Read documentation /docs. Project scope, what is simulated, evidence policy and links.
+- /docs — Learn mechanics → Open demo. Anchored glossary, data definitions, rounding, examples, failure states, reload/reset behavior, limitations.
+- /privacy — Explain actual browser state and external links. Return to /. Document observed implementation only and flag unknown hosting practices for review. No unsupported legal assurances.
+
+## Workspace under (workspace)/app
+
+Sidebar 264 wide, padding 24/16, nav rows 44 high with 4 gap, active forest-100/700. Top bar 68 with scenario status and exit to /. Main padding 24–32, 24–28 titles, 18–20 subheads. Below 1024 use a drawer and stacked panels, 16 mobile main inset. White cards on ivory. Shared layout provider persists across client navigation. A reload starts the original scenario. Explain this before actions.
+
+- /app — Understand holdings → Simulate deposit. Account selector, available/staked/rewards, history chart, recent activity, empty start and links.
+- /app/portfolio — Inspect → Withdraw /app/earn?mode=withdraw. Positions, accessible chart, #activity with status filter, receipt detail and empty results reset.
+- /app/earn — Act → Review then confirm simulation. 57/43 decision summary and form, 24 gap, right panel max 440, 24 padding/radius, amount 32–40 on ivory, action 48–56. Mobile summary before form. Include unit, available, Max, fee, resulting balances and explicit simulated status.
+- /app/explore — Investigate → Try scenario /app/earn. Series toggles, 1M/3M/6M/1Y, accessible data table, period comparison, method and source. Preserve range query on refresh.
+- /app/settings — Reproduce states → Apply scenario. Select next outcome, connection/network and data availability, reset with confirmation. Make recovery reachable even in error states.
+
+## State and test contract
+
+features/simulation/{provider,reducer,fixtures,selectors}, features/staking/{parse,quote,panel,review,receipt}, features/portfolio/{positions,activity,series}. Pure snapshot {available,staked,rewards} in bigint with 4 decimal places. Seed 100.0000, 25.0000, 1.2500 DEMO. Rewards separate, zero simulated fee, no implied USD exchange. Keep chart as a separate illustrative historical index, independent of session balances. Deterministic daily UTC fixtures with common dates, at least 366 days. Normalize to 100 on first common valid observation of each window. Omit missing values and break paths. No extrapolation.
+
+Data loading → ready | empty | unavailable | error with retry. Separate disconnected → connect demo → wrong network if configured → switch simulated network → ready. Edit → invalid or review → cancel or confirm → pending → confirmed | rejected | failed. Recheck balance, connection and snapshot version at commit. A stale review returns to edit with explanation. Lock duplicate submissions and settings changes while pending. Provider owns completion across routes. Only confirmed IDs move balances exactly once. Rejected/failed keep amount for retry with new attempt ID. No fake explorer links. Deposit 10.2500 produces 89.7500 and 35.2500. Withdrawing the same restores the seed balances. Test total conservation, Max, duplicate completion, overflow precision, stale events and reset.
+</pre></details><details data-scope="B2B" open><summary>نقشه صفحات و محتوای سایت شخصی · B2B.md</summary><pre id="B2B"># B2B · farhadnazari.dev
+
+English LTR. Farhad Nazari, independent developer. Audience includes technical founders and teams evaluating financial data or Web3 work. Treat positioning as configurable. Primary conversion is a written, scoped project inquiry. Keep personal pages editorial. No account, wallet connection, sidebar or transaction form on sales pages. Preserve existing URLs including /demo if present. No made-up clients, availability, pricing or results.
+
+## Routes, wireframes and conversion
+
+- / — Decide fit → Discuss a project /contact. Header Services, Projects, About, Contact. Dark hero “Financial data and Web3 systems you can inspect.” with “inspect” italic. Support “I build Python data pipelines and connect web apps to smart contracts. Explore the work or describe where your system gets stuck.” Secondary /projects. Evidence strip links to actual published cases by name, with counts only if sourced. Ivory intro centers an actual project view with short inputs and outputs on either side. Forest 900 analytical example 5/7 explanation vs chart with sample label. Limestone evidence row with available source links. Ivory connected service grid. Forest 800 showcase tabs by published project with screenshot, constraint, solution and case link. Ivory working process from diagnosis through verification and handoff. Limestone FAQ, forest contact CTA and compact footer. Omit duplicate or unsupported sections. Keep useful proof above process.
+- /services — Identify a problem → /contact?service=&lt;slug&gt;. Plain heading, in-page index, connected grid and anchored detail sections. Suggested slugs financial-data, model-validation, dapp-integration, transaction-debugging. For each give symptom, deliverable, required input, exclusions, acceptance test and related case if supported. Example for transaction-debugging, reproduce a failed flow with sanitized inputs, trace the UI state, deliver a patch and regression test, exclude contract audits. Never request keys.
+- /projects — Compare evidence → /projects/[slug]. Lead with strongest evidenced case, then editorial rows. Category filter only when useful. Each entry shows problem, contribution, project type and evidence type. No client attribution by default.
+- /projects/[slug] — Verify ability → /contact?project=&lt;slug&gt;. Problem, role, constraints, architecture, implementation decision, evidence with captions and provenance, limitations, next case. Static params for published records only. Unknown slugs return a real 404.
+- /demo — Inspect → View related case or discuss a project. Isolated light embedded demo or verified video with captions, poster, transcript and fallback. No remote services required. If no approved demo asset exists, render a local interactive sample with synthetic series and table clearly separated from project results. Never impersonate a live deployment.
+- /about — Establish fit → /contact. Short first-person bio, relevant engineering decisions, working process, verified profiles, no unverified timeline.
+- /contact — Send a scoped brief. Optional service/project intent, name, reply email and required problem description. Include a reminder to remove secrets. Use approved endpoint only. Without one, provide “Copy project brief” and a verified contact channel if supplied. No fake success. Keep a visible selectable preview if clipboard fails. Flag missing delivery channel as a launch blocker.
+- /privacy — Explain actual form destination, local behavior, external links and missing policy decisions. Return to contact.
+
+## Data and evidence
+
+features/projects/{schema,registry,selectors,preview}, features/inquiry/{schema,form,delivery}, features/demo/{series,viewer}. Service {slug,title,symptom,deliverable,inputs,exclusions,acceptance,caseIds}. Case {slug,title,kind,summary,role,constraints,decisions,evidence[],limitations,serviceIds,published}. Evidence {type,label,source,asOf,scope,approved,alt?}. Candidate records from the owner&#x27;s described work include BTC/BNB Prediction Platform, Web3 DApp Reliability Lab and Crypto Regime Detection. Treat project descriptions as owner supplied. Verify numerical claims and links before publication. Separate demo, research and paid work. Drafts stay out of public lists, static paths and sitemap. With no approved cases, show a transparent example walkthrough and link to the sample demo. Never show an empty tab set.
+
+Inquiry state idle → invalid | preview → copying/copied or submitting → success | field error | timeout | failure. Validate allowlisted URL slugs. Preserve edits after errors. Prevent duplicate submission. Clear only on explicit reset or confirmed success. Keep contact details out of analytics and query strings. Verify delivery with local mocks only.
+</pre></details><details data-scope="all" ><summary>پرامپت‌های اختیاری تصاویر · ART.md</summary><pre id="ART"># Asset prompts · optional
+
+FIN hero — Create a wide 16:9 editorial still life for a staking simulator. On the right third, two offset matte forest-green trays connected by one narrow brushed copper channel convey a transfer between balances. Soft upper-left light, tactile edges, deep green shadows, subtle grain, no money symbols, logos, words or numerals. Leave the left 55 percent quiet deep forest for live type. Produce a second 4:5 crop with the subject high and lower third quiet.
+
+B2B hero — Draw an original, precise engineering illustration. Three fine paths from an input time series converge at a validation gate and emerge as a clean aligned trace. Deep forest canvas, muted sage guides and a single warm copper junction. Large negative space on the left, focus high right, no invented dashboard text, prices, logos, glow or coins. Use scalable SVG when possible. Supply a compact mobile composition.
+
+Mechanism diagrams — Draw a consistent set of four 96×72 SVG diagrams with rounded strokes, forest structure, one copper point and no words. FIN subjects are disconnected environment, source trace, review checkpoint and receipt history. B2B subjects are data ingestion, validation split, wallet connection and transaction trace. Label meanings in HTML. Keep the same stroke, light and perspective.
+
+Product media — Capture the actual implemented interface at 2x with deterministic sample records. Mask personal data. Preserve legible labels, reserve intrinsic space and export WebP or AVIF. Never generate screenshots as evidence. Record origin, rights, focal coordinates, dimensions, size, alt and fallback in docs/evidence.md.
+</pre></details><details data-scope="all" ><summary>توکن‌های CSS · tokens.css</summary><pre id="tokens">
+:root {
+  /* ==============================
+     FOREST — BRAND FOUNDATION
+     ============================== */
+
+  --forest-50:  #E9F1EB;
+  --forest-100: #D4E5D9;
+  --forest-200: #B3CFBD;
+  --forest-300: #87B19A;
+  --forest-400: #579276;
+  --forest-500: #35765D;
+  --forest-600: #286049;
+  --forest-700: #234C3B;
+  --forest-800: #203B31;
+  --forest-900: #162E25;
+  --forest-950: #10231D;
+
+  /* COPPER — SIGNATURE ACCENT */
+
+  --copper-50:  #FCF3EB;
+  --copper-100: #F7E3D1;
+  --copper-200: #F0D0B6;
+  --copper-300: #EBC19F;
+  --copper-400: #E2AA80;
+  --copper-500: #D89262;
+  --copper-600: #BC7144;
+  --copper-700: #9B512B;
+  --copper-800: #7D4025;
+  --copper-900: #60321E;
+
+  /* WARM NEUTRALS */
+
+  --neutral-0:   #FFFFFF;
+  --neutral-50:  #F7F5EF;
+  --neutral-100: #F0EEE7;
+  --neutral-200: #E5E3DB;
+  --neutral-300: #D5D6CC;
+  --neutral-400: #A4ACA2;
+  --neutral-500: #667269;
+  --neutral-600: #45534B;
+  --neutral-900: #202D26;
+
+  /* BRAND */
+
+  --brand-primary: var(--forest-950);
+  --brand-secondary: var(--forest-700);
+  --brand-accent: var(--copper-500);
+  --brand-highlight: var(--copper-300);
+
+  /* LIGHT SURFACES */
+
+  --background: var(--neutral-50);
+  --background-secondary: var(--neutral-100);
+  --surface: var(--neutral-0);
+  --surface-subtle: var(--forest-50);
+  --surface-dark: var(--forest-950);
+
+  /* TYPOGRAPHY */
+
+  --heading: var(--forest-950);
+  --foreground: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-500);
+  --text-accent: var(--copper-700);
+  --text-link: var(--forest-600);
+
+  /* BORDERS */
+
+  --border: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --border-interactive: var(--forest-500);
+
+  /* INTERACTIONS */
+
+  --action-primary: var(--forest-700);
+  --action-primary-hover: var(--forest-900);
+  --action-primary-text: var(--neutral-0);
+
+  --action-secondary: var(--neutral-0);
+  --action-secondary-text: var(--forest-800);
+
+  --action-soft: var(--copper-100);
+  --action-soft-text: var(--copper-800);
+
+  --action-ghost: transparent;
+  --action-ghost-text: var(--forest-700);
+
+  --action-disabled: var(--neutral-200);
+  --action-disabled-text: var(--neutral-500);
+
+  --focus-ring: var(--forest-600);
+
+  /* SEMANTIC COLORS */
+
+  --success: #267348;
+  --success-surface: #E3F2E8;
+
+  --error: #AE3E32;
+  --error-surface: #FBE9E5;
+
+  --warning: #89600C;
+  --warning-surface: #F9EFD5;
+
+  --info: #345E94;
+  --info-surface: #E7EFF9;
+
+  /* DATA VISUALIZATION */
+
+  --chart-1: #286049;
+  --chart-2: #BC7144;
+  --chart-3: #496B87;
+  --chart-4: #826B91;
+  --chart-5: #829C76;
+  --chart-6: #BBA584;
+
+  /* ELEVATION */
+
+  --shadow-sm:
+    0 1px 4px rgb(16 35 29 / 5%);
+
+  --shadow-md:
+    0 4px 16px rgb(16 35 29 / 8%);
+
+  --shadow-lg:
+    0 12px 40px rgb(16 35 29 / 12%);
+}
+
+/* ==============================
+   DARK MARKETING SECTIONS
+   ============================== */
+
+[data-theme=&quot;dark&quot;] {
+  --background: var(--forest-950);
+  --background-secondary: var(--forest-900);
+  --surface: var(--forest-800);
+  --surface-subtle: var(--forest-900);
+
+  --heading: var(--neutral-50);
+  --foreground: var(--neutral-50);
+  --text-secondary: var(--neutral-300);
+  --text-muted: var(--neutral-400);
+  --text-accent: var(--copper-300);
+  --text-link: var(--copper-300);
+
+  --border: rgb(247 245 239 / 12%);
+  --border-strong: rgb(247 245 239 / 24%);
+  --border-interactive: var(--forest-300);
+
+  --action-primary: var(--copper-500);
+  --action-primary-hover: var(--copper-400);
+  --action-primary-text: var(--forest-950);
+
+  --action-secondary: transparent;
+  --action-secondary-text: var(--neutral-50);
+
+  --action-soft: var(--forest-800);
+  --action-soft-text: var(--neutral-50);
+
+  --action-ghost: transparent;
+  --action-ghost-text: var(--neutral-50);
+
+  --action-disabled: var(--forest-800);
+  --action-disabled-text: var(--neutral-400);
+
+  --focus-ring: var(--copper-300);
+
+  /* DARK SEMANTIC COLORS */
+
+  --success: #94D5AE;
+  --error: #FFAA9C;
+  --warning: #EDCE83;
+  --info: #A9C8F3;
+
+  --success-surface: #183E2A;
+  --error-surface: #472821;
+  --warning-surface: #44381D;
+  --info-surface: #23384E;
+
+  /* DARK DATA VISUALIZATION */
+
+  --chart-1: #87B19A;
+  --chart-2: #EBC19F;
+  --chart-3: #9DBDD8;
+  --chart-4: #C2ACCE;
+  --chart-5: #B7CB9E;
+  --chart-6: #D9C5A3;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 120px;
+  --space-12: 160px;
+}
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm:
+    0 1px 4px rgb(16 35 29 / 5%);
+
+  --shadow-md:
+    0 4px 16px rgb(16 35 29 / 8%);
+
+  --shadow-lg:
+    0 12px 40px rgb(16 35 29 / 12%);
+}
+:root {
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 400ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</pre></details><details data-scope="all" ><summary>ماتریس آزمون و تحویل · QA.md</summary><pre id="QA"># Release matrix
+
+Use PASS, FAIL, BLOCKED or UNTESTED with evidence for each item. A passing automated scan alone cannot establish accessibility. No simulated output counts as production evidence.
+
+1. Verify brand continuity, copper restraint, consistent imagery and absence of distracting effects.
+2. Check type scale, hierarchy, token spacing, negative space and mobile/desktop composition.
+3. Test hover, keyboard focus, disabled and busy. Check loading, empty, error, retry and one identifiable primary action per decision.
+4. Verify formatted numbers, null versus zero, separation of analysis and action, explicit status. For B2B verify draft, copied and delivered distinctions.
+5. Measure actual contrast in both themes, keyboard navigation and dialog behavior. Check compressed media and fonts, vitals evidence, reduced motion and cross-browser layouts.
+6. Run repository lint, typecheck, unit/component tests and production build. Use Playwright against production output for Chromium, Firefox and WebKit where available. Capture home, key detail, form and error states at 390 and 1440. Check console, asset failures, link destinations, no horizontal page scrolling and no hydration errors. Verify every profile URL directly and via navigation.
+7. FIN journey — Home → Products → App → Connect demo → Deposit 10.2500 → Review → Confirm twice quickly → Portfolio receipt → Withdraw 10.2500 → original balances. Repeat with wrong network, reject, fail, retry, empty, offline fixture and reload. Assert no real transfer requests.
+8. B2B journey — Home → Service → Project → Demo → Contact. Separately check service and project prefills, unknown slugs, unpublished records, invalid input, clipboard denial, copied versus sent feedback and mocked endpoint failures. Verify no external delivery in tests.
+9. Review public claims, asset licenses, sample labels, canonical domain, contact availability and privacy copy. List missing owner approvals separately from code defects.
+</pre></details><h2>پرامپت‌های اجرایی به ترتیب</h2><section data-scope="FIN"><article><h3><b>01 / 01</b> · بررسی پروژه و وایرفریم</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 01 below.
+
+Inspect the repository, local instructions, routes, dependencies, working features, assets and supplied evidence. Establish a baseline by running available checks. Record the chosen profile, URL compatibility map and missing inputs in docs/frontend-status.md. Produce docs/wireframes.md with a grayscale 1440, 768 and 390 layout for each distinct template, reading order, column spans, heading hierarchy, one primary action, trust evidence and recovery path. Trace every navigation destination including query strings and anchors. If authorized design tools are available, use variables, auto layout and variants for foundations, components, wireframes, responsive high fidelity, prototype and handoff. Otherwise use the document and later browser captures. Do not block on design software. Check that every route has an entry, exit and success condition.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>02 / 02</b> · راه‌اندازی و قرارداد محتوا</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 02 below.
+
+Set up or integrate the Next.js project from the agreed map. In a new project scaffold safely beside existing planning files, then merge without overwriting user files. Configure strict types, alias, styling entry, lint, typecheck, test and production build scripts. Implement root layout and real server-rendered page outlines for the chosen routes, with meaningful headings and navigation. Centralize brand, site URL, contacts, routes, navigation, FAQ and evidence records in typed modules. Implement a resolver that excludes unpublished content. Build tests for unique slugs, cross-links and missing records. Keep secrets server-only. Record the actual commands and baseline build result.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>03 / 03</b> · توکن‌ها و تایپوگرافی</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 03 below.
+
+Port frontend-plan/tokens.css into the styles layer. Preserve exact primitive values and semantic dark overrides. Consolidate repeated shadow declarations, map utilities to live custom properties and separate motion rules. Implement CORE typography, next/font variables, Container, Section, responsive grid and focus styling. Create a development-only specimen or component test fixture with both themes, nested light surfaces, real headings and long numeric values. Check actual computed colors including portals, font loading, heading wraps at 320 and 1440 and missing CSS variables. No palette literals in component code.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>04 / 04</b> · کامپوننت‌های پایه</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 04 below.
+
+Implement only consumed primitives plus required variants in the shared UI directory. Use typed Button and LinkButton with primary, secondary, soft, ghost and destructive styles, compact through hero sizes. Cover default, hover, active, focus-visible, disabled and busy with stable width and duplicate-action prevention. Build Field, Input, Badge, Status, Card, Tabs, Tooltip, Accordion, Dialog, Drawer, Skeleton, EmptyState and ErrorState. Use semantic links for navigation. Forward accessible names, descriptions and refs as needed. Include keyboard arrows for tabs, focus containment, Escape, focus restoration and scroll unlock for overlays. Test dark and light states, a long error and loading announcements with component fixtures. No global client wrapper.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>05 / 05</b> · هدر، ناوبری و فوتر</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 05 below.
+
+Build the marketing layout using the route registry, active links, skip target, compact footer and closing CTA. Implement all four header states in CORE. Use a small client island and a hero sentinel for scroll changes, with stable initial theme and no layout jump. Drawer closes on navigation, Escape and desktop resize. Restore focus appropriately. Keep header usable at 320px with a short brand treatment. Render only verified external links. Add useful not-found and error recovery. Verify deep links, anchor visibility and Back navigation with keyboard and touch.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>06 / 06</b> · تصویرسازی و هیرو</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 06 below. See frontend-plan/ART.md.
+
+Implement the homepage hero and evidence strip exactly for the selected profile. Build an original product-specific illustration from local SVG geometry or approved assets. Use the ART brief if art direction is needed. Keep all copy, values and actions as HTML. Prefer a real read-only UI fragment for product evidence. Add responsive sizes, intrinsic dimensions, useful alt and a forest fallback. Prioritize only the actual LCP asset. Keep the headline visible without hydration. Inspect 320, 390, 768, 1024 and 1440 screenshots for headline rhythm, visual focus, contrast across the image, first action visibility and evidence readability. Revise composition before adding motion.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>07 / 07</b> · داده، فرمت عدد و نمودار</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 07 below.
+
+Implement pure number and series utilities plus typed fixtures for the selected profile. Use explicit locale, units and rounding. Format USD to cents, DEMO to four places, percentages to two, signed changes with + or −, compact large totals with full accessible values. Keep zero, null (em dash), loading, stale and error distinct. Preserve exact amounts as strings or integer minor units. Use numbers only for bounded plotting coordinates. Build an SSR-friendly marketing comparison and a lazy interactive chart with reserved dimensions, accessible summary, keyboard/touch inspection and equivalent table. Use solid chart-1 and dashed chart-2, distinct markers, 1.5–2px strokes, 1px grid, Geist 11–12 axes and 8–12 radius tooltip. If used, area opacity 10–25%. Label units, source, dates and sample status. Test mismatched dates, missing points, zero base, empty ranges, long values and resize. For B2B use an explicitly synthetic example when evidence is missing.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>08 / 08</b> · تکمیل صفحه اصلی</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 08 below.
+
+Compose the remaining homepage in profile order using the finished hero, evidence, chart and shared UI. Write concise English copy specific to each decision. Make the intro a 3-column layout around a 320–400px preview, single column on phones. Keep comparison asymmetric, evidence as a thin band and the showcase as accessible tabs with distinct content and working links. Use one connected grid with 24 radius, 1px separators and 32–40 padding, 2×2 to stacked. Use mechanism-specific diagrams. Include a slim FAQ accordion and one closing action. Do not duplicate footer or proof. Check full-page rhythm in grayscale and color, inactive tab focus, mobile overflow, fallback with no claims and every CTA.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>09 / F1</b> · صفحات معرفی محصول</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task F1 below.
+
+Finish /products, /explore, /about, /docs and /privacy from FIN. Share the scenario glossary, public series and provenance records. Generate before/after examples using a pure transfer helper with balance bounds, ready for reuse in F2. Link each public example to its actual next action. Write plain-language FAQ answers about what resets, what is simulated and what cannot happen. Ensure public content remains readable without JS. Verify example outputs and all internal anchors.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>10 / F2</b> · پوسته اپلیکیشن و مدل شبیه‌سازی</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task F2 below.
+
+Build the isolated workspace layout and typed in-memory provider from FIN. Reuse the transfer helper. Implement pure reducer events, selectors, scenario presets, version checks, attempt IDs and deterministic outcomes. Separate data states from account state. Put the simulation banner, sidebar, mobile drawer, top bar and settings controls in working order. Ensure unavailable data never traps users away from settings. Preserve state through client links and explain reload behavior. Unit-test the FIN examples, failure and duplicate events, navigation persistence, pending locks and reset. Do not access wallet providers.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>11 / F3</b> · داشبورد، پورتفولیو و تحلیل</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task F3 below.
+
+Implement /app, /app/portfolio and /app/explore against provider selectors. Use exact holdings for cards and independent labeled fixture data for historical analysis. Add filterable activity, detail dialog, range query parsing with safe default, series toggles, common-date indexing, readable table and linked actions. Make zero holdings and filtered-empty history useful. Handle loading, unavailable and retry states with stable geometry. On phones prioritize amount and status, with contained table scrolling and reachable detail. Check shared snapshot consistency, keyboard chart alternatives, direct URLs and Back.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>12 / F4</b> · فرم تراکنش و رسید</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task F4 below.
+
+Implement /app/earn and wire all simulation actions to the provider. Accept a decimal string with up to four fractional digits. Reject signs, exponents, excess precision, empty, zero and over-balance submissions without silently rounding. Support temporary edit strings, Max and URL mode changes. Provide distinct connection, wrong-network and validation recovery. Review direction, exact amount, simulated fee and balances before confirmation. Keep one live status region, prevent double commit, retain pending across navigation and show a receipt or actionable retry. Reconcile all summaries and activity after completion. Exercise every FIN transition including stale review, rejected, failed, exact Max and reversing a deposit.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>13 / 09</b> · بازبینی واکنش‌گرایی و دسترس‌پذیری</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 09 below.
+
+Audit and fix all selected templates at 320, 390, 480, 640, 768, 1024, 1280, 1440 and 1536. Inspect boundary widths around grid and drawer changes. Test zoom, keyboard traversal, sticky offsets, visible focus, labels, dynamic status announcements, target sizes and contrast on imagery and nested themes. Inspect long strings, slow loading and missing data. Run available automated accessibility checks and separately record manual checks. Apply only functional motion using CORE timings. Verify reduced motion and no dependency on animation for visibility. Compare screenshots against wireframes and correct hierarchy, density and spacing.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>14 / 10</b> · سئو، سرعت و دارایی‌ها</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 10 below.
+
+Implement per-route titles, descriptions, canonical URLs from approved origin, social metadata, icons, robots and sitemap. Include only published public pages, exclude drafts and noindex private/demo workspace routes. Do not invent production URLs or ratings. Ensure primary content is server readable. Check a production build for client boundaries, hydration, font shifts, chart chunks and unused packages. Target hero 150–350 KB, features 80–200 KB, SVG 5–50 KB and WOFF2 20–100 KB each, with exceptions documented. Measure representative mobile pages and repeat after fixes. Target field p75 LCP ≤2.5s, INP ≤200ms and CLS ≤0.1. Separate lab observations from unavailable field metrics.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>15 / 11</b> · آزمون نهایی و تحویل</h3><pre>Use the FIN profile. Read frontend-plan/CORE.md and frontend-plan/FIN.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 11 below. Use frontend-plan/QA.md.
+
+Run the complete release checklist in QA.md. Implement missing automated tests and repair discovered frontend defects within scope. Re-run affected suites and a clean production build. Deliver docs/qa.md with route-by-route outcomes, viewport/browser evidence, remaining blockers and reproducible commands. Update README with setup, environment variable names only, content editing, fixture replacement, limitations and rollback notes. Keep demo and production readiness separate. Do not publish or send data externally.</pre><button onclick="copyText(this)">کپی پرامپت</button></article></section><section data-scope="B2B"><article><h3><b>01 / 01</b> · بررسی پروژه و وایرفریم</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 01 below.
+
+Inspect the repository, local instructions, routes, dependencies, working features, assets and supplied evidence. Establish a baseline by running available checks. Record the chosen profile, URL compatibility map and missing inputs in docs/frontend-status.md. Produce docs/wireframes.md with a grayscale 1440, 768 and 390 layout for each distinct template, reading order, column spans, heading hierarchy, one primary action, trust evidence and recovery path. Trace every navigation destination including query strings and anchors. If authorized design tools are available, use variables, auto layout and variants for foundations, components, wireframes, responsive high fidelity, prototype and handoff. Otherwise use the document and later browser captures. Do not block on design software. Check that every route has an entry, exit and success condition.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>02 / 02</b> · راه‌اندازی و قرارداد محتوا</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 02 below.
+
+Set up or integrate the Next.js project from the agreed map. In a new project scaffold safely beside existing planning files, then merge without overwriting user files. Configure strict types, alias, styling entry, lint, typecheck, test and production build scripts. Implement root layout and real server-rendered page outlines for the chosen routes, with meaningful headings and navigation. Centralize brand, site URL, contacts, routes, navigation, FAQ and evidence records in typed modules. Implement a resolver that excludes unpublished content. Build tests for unique slugs, cross-links and missing records. Keep secrets server-only. Record the actual commands and baseline build result.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>03 / 03</b> · توکن‌ها و تایپوگرافی</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 03 below.
+
+Port frontend-plan/tokens.css into the styles layer. Preserve exact primitive values and semantic dark overrides. Consolidate repeated shadow declarations, map utilities to live custom properties and separate motion rules. Implement CORE typography, next/font variables, Container, Section, responsive grid and focus styling. Create a development-only specimen or component test fixture with both themes, nested light surfaces, real headings and long numeric values. Check actual computed colors including portals, font loading, heading wraps at 320 and 1440 and missing CSS variables. No palette literals in component code.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>04 / 04</b> · کامپوننت‌های پایه</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 04 below.
+
+Implement only consumed primitives plus required variants in the shared UI directory. Use typed Button and LinkButton with primary, secondary, soft, ghost and destructive styles, compact through hero sizes. Cover default, hover, active, focus-visible, disabled and busy with stable width and duplicate-action prevention. Build Field, Input, Badge, Status, Card, Tabs, Tooltip, Accordion, Dialog, Drawer, Skeleton, EmptyState and ErrorState. Use semantic links for navigation. Forward accessible names, descriptions and refs as needed. Include keyboard arrows for tabs, focus containment, Escape, focus restoration and scroll unlock for overlays. Test dark and light states, a long error and loading announcements with component fixtures. No global client wrapper.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>05 / 05</b> · هدر، ناوبری و فوتر</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 05 below.
+
+Build the marketing layout using the route registry, active links, skip target, compact footer and closing CTA. Implement all four header states in CORE. Use a small client island and a hero sentinel for scroll changes, with stable initial theme and no layout jump. Drawer closes on navigation, Escape and desktop resize. Restore focus appropriately. Keep header usable at 320px with a short brand treatment. Render only verified external links. Add useful not-found and error recovery. Verify deep links, anchor visibility and Back navigation with keyboard and touch.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>06 / 06</b> · تصویرسازی و هیرو</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 06 below. See frontend-plan/ART.md.
+
+Implement the homepage hero and evidence strip exactly for the selected profile. Build an original product-specific illustration from local SVG geometry or approved assets. Use the ART brief if art direction is needed. Keep all copy, values and actions as HTML. Prefer a real read-only UI fragment for product evidence. Add responsive sizes, intrinsic dimensions, useful alt and a forest fallback. Prioritize only the actual LCP asset. Keep the headline visible without hydration. Inspect 320, 390, 768, 1024 and 1440 screenshots for headline rhythm, visual focus, contrast across the image, first action visibility and evidence readability. Revise composition before adding motion.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>07 / 07</b> · داده، فرمت عدد و نمودار</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 07 below.
+
+Implement pure number and series utilities plus typed fixtures for the selected profile. Use explicit locale, units and rounding. Format USD to cents, DEMO to four places, percentages to two, signed changes with + or −, compact large totals with full accessible values. Keep zero, null (em dash), loading, stale and error distinct. Preserve exact amounts as strings or integer minor units. Use numbers only for bounded plotting coordinates. Build an SSR-friendly marketing comparison and a lazy interactive chart with reserved dimensions, accessible summary, keyboard/touch inspection and equivalent table. Use solid chart-1 and dashed chart-2, distinct markers, 1.5–2px strokes, 1px grid, Geist 11–12 axes and 8–12 radius tooltip. If used, area opacity 10–25%. Label units, source, dates and sample status. Test mismatched dates, missing points, zero base, empty ranges, long values and resize. For B2B use an explicitly synthetic example when evidence is missing.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>08 / 08</b> · تکمیل صفحه اصلی</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 08 below.
+
+Compose the remaining homepage in profile order using the finished hero, evidence, chart and shared UI. Write concise English copy specific to each decision. Make the intro a 3-column layout around a 320–400px preview, single column on phones. Keep comparison asymmetric, evidence as a thin band and the showcase as accessible tabs with distinct content and working links. Use one connected grid with 24 radius, 1px separators and 32–40 padding, 2×2 to stacked. Use mechanism-specific diagrams. Include a slim FAQ accordion and one closing action. Do not duplicate footer or proof. Check full-page rhythm in grayscale and color, inactive tab focus, mobile overflow, fallback with no claims and every CTA.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>09 / B1</b> · خدمات و معرفی تخصص</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task B1 below.
+
+Implement /services and /about from B2B. Write plain first-person English around problems, deliverables and verification. Reuse typed service records with anchored detail sections and working inquiry links. Link to cases only when evidenced. Keep the biography short and avoid inflated expertise claims. Verify that the four suggested services are editable in one place, that each click preserves intent and that unsupported details are absent. Check long headings on phones.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>10 / B2</b> · نمونه‌کارها و مطالعات موردی</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task B2 below.
+
+Build /projects and /projects/[slug] from B2B. Implement typed registry, evidence gating, static parameters, real 404s and consistent project links. Use only supplied or validated materials. Show the developer&#x27;s exact contribution separately from observed results. Add responsive captions and alt, a concrete constraint and a limitation per case. Preserve existing public slugs when possible. Test draft exclusion, unknown slug, no published cases, one case without next link and several cases. Verify that home tabs and service links reflect the same records.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>11 / B3</b> · دموی فنی</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task B3 below.
+
+Implement /demo with a lightweight interactive sample or approved captioned project recording. For the default sample show two explicit synthetic series, a period selector, selected point values, a missing-data example and table, using task 07. Explain what the interaction demonstrates and what it cannot establish. Use lazy media, transcript and an accessible fallback. Keep it independent of the owner&#x27;s VPS, chain services and production databases. Verify a keyboard-only inspection, small-screen layout, failed media and a working path to inquiry.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>12 / B4</b> · تماس و حریم خصوصی</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task B4 below.
+
+Implement /contact and /privacy with the B2B inquiry contract. Validate intent from known slugs, allow edits and preserve the draft after invalid or failed attempts. Include labels, error association, focus first error, busy state and polite feedback. Without an approved endpoint, use local preview and copy with selectable fallback. Never imply delivery. If integrated, respect the existing API contract and test success, validation, throttling, timeout and failure using mocks without sending messages. Describe actual data handling, suppress unverified links and list missing launch inputs.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>13 / 09</b> · بازبینی واکنش‌گرایی و دسترس‌پذیری</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 09 below.
+
+Audit and fix all selected templates at 320, 390, 480, 640, 768, 1024, 1280, 1440 and 1536. Inspect boundary widths around grid and drawer changes. Test zoom, keyboard traversal, sticky offsets, visible focus, labels, dynamic status announcements, target sizes and contrast on imagery and nested themes. Inspect long strings, slow loading and missing data. Run available automated accessibility checks and separately record manual checks. Apply only functional motion using CORE timings. Verify reduced motion and no dependency on animation for visibility. Compare screenshots against wireframes and correct hierarchy, density and spacing.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>14 / 10</b> · سئو، سرعت و دارایی‌ها</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 10 below.
+
+Implement per-route titles, descriptions, canonical URLs from approved origin, social metadata, icons, robots and sitemap. Include only published public pages, exclude drafts and noindex private/demo workspace routes. Do not invent production URLs or ratings. Ensure primary content is server readable. Check a production build for client boundaries, hydration, font shifts, chart chunks and unused packages. Target hero 150–350 KB, features 80–200 KB, SVG 5–50 KB and WOFF2 20–100 KB each, with exceptions documented. Measure representative mobile pages and repeat after fixes. Target field p75 LCP ≤2.5s, INP ≤200ms and CLS ≤0.1. Separate lab observations from unavailable field metrics.</pre><button onclick="copyText(this)">کپی پرامپت</button></article><article><h3><b>15 / 11</b> · آزمون نهایی و تحویل</h3><pre>Use the B2B profile. Read frontend-plan/CORE.md and frontend-plan/B2B.md if not already in context. Check the latest docs/frontend-status.md entry if present. Execute only task 11 below. Use frontend-plan/QA.md.
+
+Run the complete release checklist in QA.md. Implement missing automated tests and repair discovered frontend defects within scope. Re-run affected suites and a clean production build. Deliver docs/qa.md with route-by-route outcomes, viewport/browser evidence, remaining blockers and reproducible commands. Update README with setup, environment variable names only, content editing, fixture replacement, limitations and rollback notes. Keep demo and production readiness separate. Do not publish or send data externally.</pre><button onclick="copyText(this)">کپی پرامپت</button></article></section></main><script>
+function choose(m){document.querySelectorAll('[data-scope]').forEach(el=>el.hidden=![m,'all'].includes(el.dataset.scope));for(let id of ['FIN','B2B'])document.getElementById(id).setAttribute('aria-pressed',id===m)}
+async function copyText(b){const el=b.previousElementSibling;try{await navigator.clipboard.writeText(el.innerText);b.textContent='کپی شد'}catch{const r=document.createRange();r.selectNodeContents(el);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='متن انتخاب شد، Ctrl+C را بزنید'}}
+choose('FIN')</script></html>

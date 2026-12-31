@@ -1,3 +1,0 @@
-module.exports=[11857,(a,b,c)=>{"use strict";b.exports=a.r(24951).vendored["react-rsc"].ReactServerDOMTurbopackServer},3363,a=>{"use strict";var b=a.i(7997),c=a.i(95936),d=a.i(78762);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"site-container page-outline",children:[(0,b.jsx)("h1",{children:"Page not found"}),(0,b.jsx)("p",{children:"This address does not match a Forest Ledger page."}),(0,b.jsx)(c.default,{href:d.v.home.path,children:d.v.home.label})]})}])},17537,function(a){a.n(a.i(3363))}];
-
-//# sourceMappingURL=_0q5lsbk2fomd9._.js.map

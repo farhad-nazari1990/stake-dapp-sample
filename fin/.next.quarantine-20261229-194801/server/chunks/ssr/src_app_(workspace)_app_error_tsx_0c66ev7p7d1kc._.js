@@ -1,3 +1,0 @@
-module.exports=[76550,a=>{"use strict";var b=a.i(87924),c=a.i(38246);let d="/";a.s(["default",0,function({reset:a}){return(0,b.jsxs)("section",{className:"page-outline",children:[(0,b.jsx)("h1",{children:"The demo page could not load"}),(0,b.jsx)("p",{children:"Try again or leave the demo."}),(0,b.jsx)("button",{className:"primary-link",type:"button",onClick:a,children:"Try again"}),(0,b.jsx)("p",{children:(0,b.jsx)(c.default,{href:d,children:"Exit demo"})})]})}],76550)}];
-
-//# sourceMappingURL=src_app_%28workspace%29_app_error_tsx_0c66ev7p7d1kc._.js.map

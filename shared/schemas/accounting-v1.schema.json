@@ -1,0 +1,295 @@
+{
+  "$defs": {
+    "Case": {
+      "additionalProperties": false,
+      "properties": {
+        "aprBps": {
+          "enum": [
+            500,
+            800
+          ],
+          "title": "Aprbps",
+          "type": "integer"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        },
+        "totalRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Totalraw",
+          "type": "string"
+        },
+        "referralRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Referralraw",
+          "type": "string"
+        }
+      },
+      "required": [
+        "aprBps",
+        "segments",
+        "totalRaw",
+        "referralRaw"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
+    "Demo": {
+      "additionalProperties": false,
+      "description": "Synthetic same-time balances: available, staked, historical rewards.",
+      "properties": {
+        "initial": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            }
+          ],
+          "title": "Initial",
+          "type": "array"
+        },
+        "depositRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Depositraw",
+          "type": "string"
+        },
+        "afterDeposit": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            }
+          ],
+          "title": "Afterdeposit",
+          "type": "array"
+        },
+        "afterReversal": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            },
+            {
+              "maxLength": 78,
+              "pattern": "^(0|[1-9][0-9]*)$",
+              "type": "string"
+            }
+          ],
+          "title": "Afterreversal",
+          "type": "array"
+        }
+      },
+      "required": [
+        "initial",
+        "depositRaw",
+        "afterDeposit",
+        "afterReversal"
+      ],
+      "title": "Demo",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "principalRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Principalraw",
+          "type": "string"
+        },
+        "seconds": {
+          "maximum": 31536000,
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "integer"
+        },
+        "newRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Newraw",
+          "type": "string"
+        },
+        "carry": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Carry",
+          "type": "string"
+        }
+      },
+      "required": [
+        "principalRaw",
+        "seconds",
+        "newRaw",
+        "carry"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Sequence": {
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "enum": [
+            "flexible",
+            "locked"
+          ],
+          "title": "Pool",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pool",
+        "steps"
+      ],
+      "title": "Sequence",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "stake",
+            "withdraw",
+            "claim"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "at": {
+          "minimum": 0,
+          "title": "At",
+          "type": "integer"
+        },
+        "amountRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Amountraw",
+          "type": "string"
+        },
+        "earnedRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Earnedraw",
+          "type": "string"
+        },
+        "paidRaw": {
+          "maxLength": 78,
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "title": "Paidraw",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ACTIVE",
+            "LOCKED",
+            "CLOSED",
+            "SETTLED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "at",
+        "amountRaw",
+        "earnedRaw",
+        "paidRaw",
+        "status"
+      ],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "semantics": {
+      "title": "Semantics",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/Case"
+      },
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    },
+    "demo": {
+      "$ref": "#/$defs/Demo"
+    },
+    "sequences": {
+      "items": {
+        "$ref": "#/$defs/Sequence"
+      },
+      "minItems": 2,
+      "title": "Sequences",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "semantics",
+    "cases",
+    "demo",
+    "sequences"
+  ],
+  "title": "Accounting",
+  "type": "object"
+}

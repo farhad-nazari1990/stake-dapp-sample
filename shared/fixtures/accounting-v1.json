@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "semantics": "Independent cases. Consecutive settlements per case. Carry is retained. Referral assumes every segment is claimed with the same eligible referrer and zero initial carry.",
+  "cases": [
+    {
+      "aprBps": 500,
+      "segments": [
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "116640000000"
+        }
+      ],
+      "totalRaw": "13698630136986301",
+      "referralRaw": "1369863013698630"
+    },
+    {
+      "aprBps": 800,
+      "segments": [
+        {
+          "principalRaw": "1000000000000000000000",
+          "seconds": 300,
+          "newRaw": "761035007610350",
+          "carry": "24000000000"
+        }
+      ],
+      "totalRaw": "761035007610350",
+      "referralRaw": "76103500761035"
+    },
+    {
+      "aprBps": 500,
+      "segments": [
+        {
+          "principalRaw": "1000000000000000000000",
+          "seconds": 2592000,
+          "newRaw": "4109589041095890410",
+          "carry": "302400000000"
+        },
+        {
+          "principalRaw": "600000000000000000000",
+          "seconds": 2592000,
+          "newRaw": "2465753424657534247",
+          "carry": "168480000000"
+        }
+      ],
+      "totalRaw": "6575342465753424657",
+      "referralRaw": "657534246575342465"
+    },
+    {
+      "aprBps": 500,
+      "segments": [
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "116640000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "233280000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "34560000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "151200000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "267840000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "69120000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "185760000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "302400000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "103680000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "220320000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "21600000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "138240000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "254880000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "56160000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "172800000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "289440000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "90720000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "207360000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "8640000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "125280000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "241920000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "43200000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "159840000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "276480000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "77760000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "194400000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "311040000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "112320000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986301",
+          "carry": "228960000000"
+        },
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 86400,
+          "newRaw": "13698630136986302",
+          "carry": "30240000000"
+        }
+      ],
+      "totalRaw": "410958904109589041",
+      "referralRaw": "41095890410958904"
+    },
+    {
+      "aprBps": 500,
+      "segments": [
+        {
+          "principalRaw": "100000000000000000000",
+          "seconds": 2592000,
+          "newRaw": "410958904109589041",
+          "carry": "30240000000"
+        }
+      ],
+      "totalRaw": "410958904109589041",
+      "referralRaw": "41095890410958904"
+    },
+    {
+      "aprBps": 800,
+      "segments": [
+        {
+          "principalRaw": "5000000000000000000000000",
+          "seconds": 31536000,
+          "newRaw": "400000000000000000000000",
+          "carry": "0"
+        }
+      ],
+      "totalRaw": "400000000000000000000000",
+      "referralRaw": "40000000000000000000000"
+    },
+    {
+      "aprBps": 500,
+      "segments": [
+        {
+          "principalRaw": "5000000000000000000000000",
+          "seconds": 31536000,
+          "newRaw": "250000000000000000000000",
+          "carry": "0"
+        }
+      ],
+      "totalRaw": "250000000000000000000000",
+      "referralRaw": "25000000000000000000000"
+    },
+    {
+      "aprBps": 800,
+      "segments": [
+        {
+          "principalRaw": "10000000000000000000",
+          "seconds": 0,
+          "newRaw": "0",
+          "carry": "0"
+        }
+      ],
+      "totalRaw": "0",
+      "referralRaw": "0"
+    }
+  ],
+  "demo": {
+    "initial": [
+      "100000000000000000000",
+      "25000000000000000000",
+      "1250000000000000000"
+    ],
+    "depositRaw": "10250000000000000000",
+    "afterDeposit": [
+      "89750000000000000000",
+      "35250000000000000000",
+      "1250000000000000000"
+    ],
+    "afterReversal": [
+      "100000000000000000000",
+      "25000000000000000000",
+      "1250000000000000000"
+    ]
+  },
+  "sequences": [
+    {
+      "pool": "flexible",
+      "steps": [
+        {
+          "op": "stake",
+          "at": 0,
+          "amountRaw": "200000000000000000000",
+          "earnedRaw": "0",
+          "paidRaw": "0",
+          "status": "ACTIVE"
+        },
+        {
+          "op": "withdraw",
+          "at": 15768000,
+          "amountRaw": "100000000000000000000",
+          "earnedRaw": "5000000000000000000",
+          "paidRaw": "0",
+          "status": "ACTIVE"
+        },
+        {
+          "op": "claim",
+          "at": 15768000,
+          "amountRaw": "0",
+          "earnedRaw": "0",
+          "paidRaw": "5000000000000000000",
+          "status": "ACTIVE"
+        },
+        {
+          "op": "withdraw",
+          "at": 31536001,
+          "amountRaw": "100000000000000000000",
+          "earnedRaw": "2500000000000000000",
+          "paidRaw": "0",
+          "status": "CLOSED"
+        },
+        {
+          "op": "claim",
+          "at": 31536002,
+          "amountRaw": "0",
+          "earnedRaw": "0",
+          "paidRaw": "2500000000000000000",
+          "status": "SETTLED"
+        }
+      ]
+    },
+    {
+      "pool": "locked",
+      "steps": [
+        {
+          "op": "stake",
+          "at": 0,
+          "amountRaw": "1000000000000000000000",
+          "earnedRaw": "0",
+          "paidRaw": "0",
+          "status": "LOCKED"
+        },
+        {
+          "op": "claim",
+          "at": 1,
+          "amountRaw": "0",
+          "earnedRaw": "0",
+          "paidRaw": "2536783358701",
+          "status": "LOCKED"
+        },
+        {
+          "op": "withdraw",
+          "at": 300,
+          "amountRaw": "1000000000000000000000",
+          "earnedRaw": "758498224251649",
+          "paidRaw": "0",
+          "status": "CLOSED"
+        },
+        {
+          "op": "claim",
+          "at": 301,
+          "amountRaw": "0",
+          "earnedRaw": "0",
+          "paidRaw": "758498224251649",
+          "status": "SETTLED"
+        }
+      ]
+    }
+  ]
+}

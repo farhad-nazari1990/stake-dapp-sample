@@ -1,0 +1,2 @@
+# Normalize text in the index and keep scripts usable in Linux/WSL.
+* text=auto eol=lf

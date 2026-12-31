@@ -1,0 +1,276 @@
+{
+  "activityCsv": "kind,poolId,positionId,txHash,logIndex,block,amountRaw,timestamp\r\nWithdrawn,flexible,4,0x931cfb08e2b0242401ad87fc49c686cc64ba164c08f9aa45ed287281981c5714,0,109,200000000000000000000,2027-01-02T00:02:31Z\r\nStaked,locked,2,0xa60e95c06d211954ccd021dfabd461685d1bbfc152fe748b9c6ca429a8d53961,1,107,400000000000000000000,2026-12-31T12:03:43Z\r\n",
+  "adminOverview": {
+    "data": {
+      "activeStakers": 3,
+      "cumulativeStakers": 3,
+      "pools": [
+        {
+          "activePositionCount": 2,
+          "address": "0x32859269fbec390667a8303ad81b177aff746e74",
+          "aprBps": 500,
+          "budget": {
+            "referralFundedRaw": "40000000000000000000000",
+            "referralOutstandingRaw": "0",
+            "referralPaidRaw": "10730593607305",
+            "stakingFundedRaw": "300000000000000000000000",
+            "stakingPaidRaw": "107305936073059"
+          },
+          "capacityRaw": "5000000000000000000000000",
+          "capacityRemainingRaw": "4999540000000000000000000",
+          "currentAprBps": 500,
+          "depositsPaused": false,
+          "lockDuration": 0,
+          "maxActivePositions": 10,
+          "minStakeRaw": "10000000000000000000",
+          "poolId": "flexible",
+          "referralBps": 1000,
+          "rewardEnd": "2027-12-31T11:39:57Z",
+          "rewardStart": "2026-12-31T11:39:57Z",
+          "stakedRaw": "460000000000000000000"
+        },
+        {
+          "activePositionCount": 2,
+          "address": "0x486e03d0d4a0035748953fcb54499acb9571afc6",
+          "aprBps": 800,
+          "budget": {
+            "referralFundedRaw": "60000000000000000000000",
+            "referralOutstandingRaw": "0",
+            "referralPaidRaw": "9195839675291",
+            "stakingFundedRaw": "500000000000000000000000",
+            "stakingPaidRaw": "91958396752917"
+          },
+          "capacityRaw": "5000000000000000000000000",
+          "capacityRemainingRaw": "4999550000000000000000000",
+          "currentAprBps": 800,
+          "depositsPaused": false,
+          "lockDuration": 300,
+          "maxActivePositions": 10,
+          "minStakeRaw": "10000000000000000000",
+          "poolId": "locked",
+          "referralBps": 1000,
+          "rewardEnd": "2027-12-31T11:39:58Z",
+          "rewardStart": "2026-12-31T11:39:58Z",
+          "stakedRaw": "450000000000000000000"
+        }
+      ],
+      "sync": {
+        "dataAsOf": "2027-01-02T00:02:31Z",
+        "degradedReason": null,
+        "head": 109,
+        "indexedBlock": 109,
+        "indexedHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+        "lag": 0,
+        "lastSuccessfulPoll": "2026-12-31T11:40:28Z",
+        "ready": true,
+        "reconciled": true,
+        "stale": false
+      }
+    },
+    "meta": {
+      "blockHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+      "chainId": 31337,
+      "consistency": "indexed",
+      "dataAsOf": "2027-01-02T00:02:31Z",
+      "deploymentVersion": 1,
+      "indexedBlock": 109,
+      "isStale": false,
+      "mode": "indexed"
+    }
+  },
+  "analyticsPerformance": {
+    "data": {
+      "base": 100,
+      "baseTimestamp": "2026-12-31T11:39:58Z",
+      "model": "simple-interest",
+      "nextCursor": null,
+      "pools": [
+        {
+          "items": [
+            {
+              "effectiveAprBps": 500,
+              "timestamp": "2026-12-31T11:39:58Z",
+              "value": "100.00000000"
+            },
+            {
+              "effectiveAprBps": 500,
+              "timestamp": "2026-12-31T23:59:59Z",
+              "value": "100.00703973"
+            },
+            {
+              "effectiveAprBps": 500,
+              "timestamp": "2027-01-01T23:59:59Z",
+              "value": "100.02073836"
+            },
+            {
+              "effectiveAprBps": 500,
+              "timestamp": "2027-01-02T00:02:31Z",
+              "value": "100.02076246"
+            }
+          ],
+          "poolId": "flexible"
+        },
+        {
+          "items": [
+            {
+              "effectiveAprBps": 800,
+              "timestamp": "2026-12-31T11:39:58Z",
+              "value": "100.00000000"
+            },
+            {
+              "effectiveAprBps": 800,
+              "timestamp": "2026-12-31T23:59:59Z",
+              "value": "100.01126357"
+            },
+            {
+              "effectiveAprBps": 800,
+              "timestamp": "2027-01-01T23:59:59Z",
+              "value": "100.03318138"
+            },
+            {
+              "effectiveAprBps": 800,
+              "timestamp": "2027-01-02T00:02:31Z",
+              "value": "100.03321993"
+            }
+          ],
+          "poolId": "locked"
+        }
+      ],
+      "range": "ALL"
+    },
+    "meta": {
+      "blockHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+      "chainId": 31337,
+      "consistency": "indexed",
+      "dataAsOf": "2027-01-02T00:02:31Z",
+      "deploymentVersion": 1,
+      "indexedBlock": 109,
+      "isStale": false,
+      "mode": "indexed"
+    }
+  },
+  "analyticsTvl": {
+    "data": {
+      "items": [
+        {
+          "activeUsers": 3,
+          "carriedForward": false,
+          "cumulativeUsers": 3,
+          "day": "2026-12-31",
+          "grossDepositsRaw": "1270000000000000000002",
+          "grossWithdrawalsRaw": "160000000000000000002",
+          "netFlowRaw": "1110000000000000000000",
+          "partial": true,
+          "principalRaw": "1110000000000000000000"
+        },
+        {
+          "activeUsers": 3,
+          "carriedForward": true,
+          "cumulativeUsers": 3,
+          "day": "2027-01-01",
+          "grossDepositsRaw": "0",
+          "grossWithdrawalsRaw": "0",
+          "netFlowRaw": "0",
+          "partial": false,
+          "principalRaw": "1110000000000000000000"
+        },
+        {
+          "activeUsers": 3,
+          "carriedForward": false,
+          "cumulativeUsers": 3,
+          "day": "2027-01-02",
+          "grossDepositsRaw": "0",
+          "grossWithdrawalsRaw": "200000000000000000000",
+          "netFlowRaw": "-200000000000000000000",
+          "partial": true,
+          "principalRaw": "910000000000000000000"
+        }
+      ],
+      "nextCursor": null,
+      "range": "ALL",
+      "series": "protocol"
+    },
+    "meta": {
+      "blockHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+      "chainId": 31337,
+      "consistency": "indexed",
+      "dataAsOf": "2027-01-02T00:02:31Z",
+      "deploymentVersion": 1,
+      "indexedBlock": 109,
+      "isStale": false,
+      "mode": "indexed"
+    }
+  },
+  "poolHistory": {
+    "data": {
+      "items": [
+        {
+          "activeUsers": 2,
+          "carriedForward": false,
+          "cumulativeUsers": 3,
+          "day": "2026-12-31",
+          "grossDepositsRaw": "820000000000000000002",
+          "grossWithdrawalsRaw": "160000000000000000002",
+          "netFlowRaw": "660000000000000000000",
+          "partial": true,
+          "principalRaw": "660000000000000000000"
+        },
+        {
+          "activeUsers": 2,
+          "carriedForward": true,
+          "cumulativeUsers": 3,
+          "day": "2027-01-01",
+          "grossDepositsRaw": "0",
+          "grossWithdrawalsRaw": "0",
+          "netFlowRaw": "0",
+          "partial": false,
+          "principalRaw": "660000000000000000000"
+        },
+        {
+          "activeUsers": 2,
+          "carriedForward": false,
+          "cumulativeUsers": 3,
+          "day": "2027-01-02",
+          "grossDepositsRaw": "0",
+          "grossWithdrawalsRaw": "200000000000000000000",
+          "netFlowRaw": "-200000000000000000000",
+          "partial": true,
+          "principalRaw": "460000000000000000000"
+        }
+      ],
+      "nextCursor": null,
+      "range": "ALL",
+      "series": "flexible"
+    },
+    "meta": {
+      "blockHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+      "chainId": 31337,
+      "consistency": "indexed",
+      "dataAsOf": "2027-01-02T00:02:31Z",
+      "deploymentVersion": 1,
+      "indexedBlock": 109,
+      "isStale": false,
+      "mode": "indexed"
+    }
+  },
+  "userPoints": {
+    "data": {
+      "fixedPoints": "100",
+      "principalSecondsRaw": "129529200000000000000000000",
+      "timePoints": "14",
+      "totalPoints": "114",
+      "version": 1,
+      "wallet": "0xacacacacacacacacacacacacacacacacacacacac"
+    },
+    "meta": {
+      "blockHash": "0x100950c60b4ab8de0822696c4079e738d6708024c24d672f20f21ff9baf5792b",
+      "chainId": 31337,
+      "consistency": "indexed",
+      "dataAsOf": "2027-01-02T00:02:31Z",
+      "deploymentVersion": 1,
+      "indexedBlock": 109,
+      "isStale": false,
+      "mode": "indexed"
+    }
+  }
+}
