@@ -35,7 +35,7 @@ from fin_backend.api_reads import (
     timestamp,
     unavailable,
 )
-from fin_backend.database import DatabaseError, reader
+from fin_backend.database import DatabaseError, SnapshotReader
 from fin_backend.deployment import DeploymentError, Manifest
 from fin_backend.gateway import Gateway, Web3Gateway, RpcError
 from fin_backend.repositories import Namespace, Repository
@@ -104,6 +104,7 @@ def create_app(
     gateway_factory: Callable[[Settings], Gateway] = Web3Gateway,
 ) -> FastAPI:
     config = settings or Settings.from_env()
+    snapshots = SnapshotReader(config)
     manifest: Manifest | None = None
     balances = BalancesReader(config, gateway_factory)
     cursors = Cursors(
@@ -216,7 +217,7 @@ def create_app(
         if manifest is None:
             raise unavailable()
         try:
-            with reader(config) as conn:
+            with snapshots.read() as conn:
                 snap = Snapshot(
                     config, manifest, Repository(conn, Namespace.of(manifest))
                 )

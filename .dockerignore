@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/src/
+!backend/src/fin_backend/
+!backend/src/fin_backend/*.py
+!backend/alembic/
+!backend/alembic/env.py
+!backend/alembic/versions/
+!backend/alembic/versions/*.py
+!infrastructure/
+!infrastructure/Dockerfile
+!scripts/
+!scripts/fin/
+!scripts/fin/sqlite-copy.py

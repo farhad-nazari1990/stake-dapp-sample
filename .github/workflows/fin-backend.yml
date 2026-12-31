@@ -1,0 +1,40 @@
+name: FIN backend
+on:
+  pull_request:
+    paths: &fin-paths
+      - 'backend/**'
+      - 'backend-plan/**'
+      - 'contracts/**'
+      - 'shared/**'
+      - 'infrastructure/**'
+      - 'scripts/fin/**'
+      - '.dockerignore'
+      - '.github/workflows/fin-backend.yml'
+  push:
+    paths: *fin-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchains
+        run: |
+          curl -fsSL https://astral.sh/uv/0.9.18/install.sh | env UV_NO_MODIFY_PATH=1 sh
+          mkdir -p "$HOME/.foundry/bin"
+          curl -fsSL https://github.com/foundry-rs/foundry/releases/download/v1.11.0/foundry_v1.11.0_linux_amd64.tar.gz |
+            tar -xz -C "$HOME/.foundry/bin"
+          printf '%s\n' "$HOME/.local/bin" "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap locked dependencies
+        run: bash scripts/fin/dev.sh bootstrap
+      - name: Contract, backend and generated schema regression
+        run: bash scripts/fin/ci.sh
+      - name: Compose build, lifecycle, persistence and load
+        run: bash scripts/fin/compose-smoke.sh

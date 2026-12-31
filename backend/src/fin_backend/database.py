@@ -12,6 +12,7 @@ from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Connection, Engine
+from sqlalchemy.pool import NullPool
 
 from fin_backend.settings import Settings
 
@@ -62,7 +63,10 @@ def _engine(settings: Settings, *, readonly: bool) -> Engine:
             raise
         return connection
 
-    engine = create_engine("sqlite://", creator=open_connection)
+    # Share compiled SQL, never a live SQLite handle between API requests.
+    engine = create_engine(
+        "sqlite://", creator=open_connection, poolclass=NullPool if readonly else None
+    )
 
     @event.listens_for(engine, "begin")
     def begin(connection: Connection) -> None:
@@ -79,8 +83,11 @@ def migration_config(settings: Settings) -> Config:
     return config
 
 
-def _check_revision(connection: Connection, settings: Settings) -> None:
-    expected = set(ScriptDirectory.from_config(migration_config(settings)).get_heads())
+def _expected_heads(settings: Settings) -> set[str]:
+    return set(ScriptDirectory.from_config(migration_config(settings)).get_heads())
+
+
+def _check_revision(connection: Connection, expected: set[str]) -> None:
     current = set(MigrationContext.configure(connection).get_current_heads())
     if not expected or current != expected:
         raise DatabaseError("database migrations are not at head")
@@ -94,7 +101,7 @@ def migrate(settings: Settings) -> None:
                 config = migration_config(settings)
                 config.attributes["connection"] = connection
                 command.upgrade(config, "head")
-                _check_revision(connection, settings)
+                _check_revision(connection, _expected_heads(settings))
         finally:
             engine.dispose()
 
@@ -108,19 +115,27 @@ def writer(settings: Settings) -> Iterator[Engine]:
         engine = _engine(settings, readonly=False)
         try:
             with engine.connect() as connection:
-                _check_revision(connection, settings)
+                _check_revision(connection, _expected_heads(settings))
             yield engine
         finally:
             engine.dispose()
 
 
+class SnapshotReader:
+    """App-scoped SQL compiler and packaged schema; no cached database state."""
+
+    def __init__(self, settings: Settings) -> None:
+        self.expected = _expected_heads(settings)
+        self.engine = _engine(settings, readonly=True)
+
+    @contextmanager
+    def read(self) -> Iterator[Connection]:
+        with self.engine.begin() as connection:
+            _check_revision(connection, self.expected)
+            yield connection
+
+
 @contextmanager
 def reader(settings: Settings) -> Iterator[Connection]:
-    """Provide a query-only WAL snapshot, without initializing a missing DB."""
-    engine = _engine(settings, readonly=True)
-    try:
-        with engine.begin() as connection:
-            _check_revision(connection, settings)
-            yield connection
-    finally:
-        engine.dispose()
+    with SnapshotReader(settings).read() as connection:
+        yield connection

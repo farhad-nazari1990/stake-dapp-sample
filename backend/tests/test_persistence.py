@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy.exc import IntegrityError, OperationalError, StatementError
 
 from fin_backend.__main__ import register, verify
-from fin_backend.database import DatabaseError, migrate, reader, writer
+from fin_backend.database import DatabaseError, SnapshotReader, migrate, reader, writer
 from fin_backend.deployment import Manifest
 from fin_backend.gateway import BlockReader, BudgetState, Header, PoolConfig, PoolKey
 from fin_backend.repositories import Namespace, Repository
@@ -83,7 +83,8 @@ def test_wal_snapshot_and_duplicate_writer(
 ) -> None:
     migrate(settings)
     namespace = Namespace.of(manifest)
-    with writer(settings) as engine, reader(settings) as snapshot:
+    snapshots = SnapshotReader(settings)
+    with writer(settings) as engine, snapshots.read() as snapshot:
         assert not Repository(snapshot, namespace).read(deployments)
         with engine.begin() as transaction:
             Repository(transaction, namespace).register(manifest)
@@ -100,10 +101,21 @@ def test_wal_snapshot_and_duplicate_writer(
         )
         assert probe.returncode == 1
         assert "database writer is already running" in probe.stderr
-    with reader(settings) as connection:
+    with snapshots.read() as connection:
         assert len(Repository(connection, namespace).read(deployments)) == 1
     # A closed worker releases the lock even though the lock file persists.
     migrate(settings)
+
+
+def test_reused_reader_rechecks_live_revision(settings: Settings) -> None:
+    migrate(settings)
+    snapshots = SnapshotReader(settings)
+    with snapshots.read() as connection:
+        assert connection.exec_driver_sql("PRAGMA query_only").scalar_one() == 1
+    with writer(settings) as engine, engine.begin() as transaction:
+        transaction.exec_driver_sql("DELETE FROM alembic_version")
+    with pytest.raises(DatabaseError, match="migrations"), snapshots.read():
+        pass
 
 
 def pool_values() -> dict[str, Any]:

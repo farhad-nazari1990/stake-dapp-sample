@@ -1,0 +1,103 @@
+x-backend: &backend
+  image: fin-backend:local
+  build:
+    context: ..
+    dockerfile: infrastructure/Dockerfile
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  environment:
+    FIN_DATABASE_PATH: /data/fin.sqlite3
+    FIN_MANIFEST_PATH: ${FIN_MANIFEST_PATH:-shared/deployments/anvil.json}
+    FIN_RPC_URL: ${FIN_RPC_URL:-http://anvil:8545}
+    FIN_CONFIRMATIONS: ${FIN_CONFIRMATIONS:-6}
+    FIN_RPC_TIMEOUT: ${FIN_RPC_TIMEOUT:-10}
+    FIN_RPC_ATTEMPTS: ${FIN_RPC_ATTEMPTS:-3}
+    FIN_BATCH_SIZE: ${FIN_BATCH_SIZE:-100}
+    FIN_BUSY_TIMEOUT_MS: ${FIN_BUSY_TIMEOUT_MS:-5000}
+    FIN_LOG_LEVEL: ${FIN_LOG_LEVEL:-INFO}
+    FIN_CORS_ORIGINS: ${FIN_CORS_ORIGINS:-}
+    FIN_CURSOR_SECRET:
+    FIN_API_REQUESTS_PER_MINUTE: ${FIN_API_REQUESTS_PER_MINUTE:-120}
+
+x-shared: &shared
+  type: bind
+  source: ${FIN_SHARED_DIR:-../shared}
+  target: /app/shared
+  read_only: true
+  bind: {create_host_path: false}
+
+x-builds: &builds
+  type: bind
+  source: ${FIN_CONTRACT_OUT:-../contracts/out}
+  target: /app/contracts/out
+  read_only: true
+  bind: {create_host_path: false}
+
+services:
+  migrate:
+    <<: *backend
+    # Populate the named volume as the app UID before the read-only API mounts it.
+    command: [sh, -ec, 'python -m fin_backend migrate && exec python -m fin_backend register']
+    volumes: [data:/data, *shared, *builds]
+
+  indexer:
+    <<: *backend
+    command: [python, -m, fin_backend, poll]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: [data:/data, *shared, *builds]
+    restart: unless-stopped
+    stop_grace_period: 45s
+
+  api:
+    <<: *backend
+    command: [python, -m, uvicorn, 'fin_backend.api:create_app', --factory, --host, 0.0.0.0, --port, '8000', --no-access-log]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      indexer: {condition: service_started}
+    volumes: [data:/data:ro, *shared, *builds]
+    ports: ['127.0.0.1:${FIN_API_PORT:-8000}:8000']
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 10s
+
+  anvil:
+    profiles: [local]
+    image: ghcr.io/foundry-rs/foundry:v1.11.0@sha256:73cea6c040a2389ba81024b192450226be495638e390d3aa1a943c69b4d94610
+    entrypoint: [anvil]
+    command:
+      - --host
+      - 0.0.0.0
+      - --chain-id
+      - '31337'
+      - --hardfork
+      - cancun
+      - --accounts
+      - '1'
+      - --mnemonic-random
+      - '12'
+      - --silent
+      - --state
+      - /home/foundry/state.json
+      - --state-interval
+      - '1'
+      - --preserve-historical-states
+    # Anvil is test-only; startup output may contain ephemeral signing material.
+    logging: {driver: none}
+    ports: ['127.0.0.1:${FIN_ANVIL_PORT:-18545}:8545']
+    # Copy up the image's foundry-owned home rather than a root-owned mountpoint.
+    volumes: [chain:/home/foundry]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  data:
+  chain:

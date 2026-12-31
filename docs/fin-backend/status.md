@@ -1,6 +1,205 @@
 # FIN backend status
 
-## Task 12 — Cross-stack acceptance
+## Task 13 — targeted performance follow-up
+
+Retained the original Task 13 measurements below (including 674.12 and
+510.57 ms misses; other percentiles were not collected then). Repeated the
+same warm overview workload in three independent client invocations per build.
+Ubuntu 24.04 WSL2, i7-1255U, 2 logical CPUs, 1,904 MiB RAM, Docker 29.1.3,
+Compose 2.40.3. Only the API, polling indexer and Anvil were running in Docker.
+The same local named volume and canonical block 16 (hash below) were used
+before and after; rebuilt only the API using Compose `up -d --no-deps --build api`.
+No timing instrumentation ran during load. No host scheduling controls were
+imposed; baseline variability is real but its environmental cause is unproven.
+
+From the WSL verification copy, ran the following loop for each build, with
+`p=fin-smoke-9wi5suc4o0`. The [driver](../../scripts/fin/load.py) adds reporting
+only: nearest-rank percentiles on all samples and requests per 60-second window.
+Same readiness and overview warmups, 20 threads, 200 ms minimum reader cycle,
+5 s timeout, stale check and smoke-only quota. Memory in MiB sampled immediately
+after each run, not peak. DB endpoint only; no live RPC or response cache.
+
+```bash
+for i in 1 2 3; do
+  uv run --directory backend --offline --locked ../scripts/fin/load.py 18682
+  docker stats --no-stream "$p-api-1" "$p-indexer-1"
+done
+```
+
+| Run | Requests | Errors (%) | req/s | p50 ms | p95 ms | p99 ms | API MiB | Indexer MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before 1 | 3146 | 0 (0%) | 52.43 | 340.46 | 702.85 | 913.75 | 109.6 | 65.86 |
+| Before 2 | 4883 | 0 (0%) | 81.38 | 215.38 | 373.06 | 472.19 | 110.6 | 65.87 |
+| Before 3 | 4847 | 0 (0%) | 80.78 | 223.56 | 368.42 | 430.23 | 111.6 | 65.88 |
+| After 1 | 5976 | 0 (0%) | 99.60 | 14.78 | 136.16 | 239.08 | 110.6 | 65.90 |
+| After 2 | 5992 | 0 (0%) | 99.87 | 40.85 | 128.45 | 210.41 | 112.4 | 65.91 |
+| After 3 | 5990 | 0 (0%) | 99.83 | 25.91 | 114.66 | 208.40 | 113.9 | 65.91 |
+| Fresh Compose smoke | 5986 | 0 (0%) | 99.77 | 24.41 | 111.03 | 188.16 | 110.9 | 66.83 |
+
+Separate in-container cProfile probes (one warmup, 100 synchronous snapshot
+dependencies, overview handlers and JSON dumps, excluding HTTP transport)
+took 838 → 345 ms. SQL compiler initializations fell from 600 to 100
+(253 → 19 ms cumulative); revision checking fell from 234 to 76 ms.
+SQLite cursor execution was 28 → 21 ms and JSON dumping 2 → 2 ms.
+These are overlapping profile categories, not additive end-to-end timings.
+Per-request engine disposal discarded compiled SQL and Alembic repeatedly
+loaded the packaged migration graph. [Database](../../backend/src/fin_backend/database.py)
+and [API](../../backend/src/fin_backend/api.py) now reuse compiler state and
+packaged heads per app. NullPool opens a fresh read-only handle each time;
+the same transaction still checks live revision, identity, health and snapshot.
+[Regression tests](../../backend/tests/test_persistence.py) verify visibility
+across WAL snapshots and rejection of a changed revision on the reused reader.
+
+**Task 13 local gate passed**, superseding the historical miss below. Ran
+`bash scripts/fin/ci.sh 866ed5e1b7e98ae8eeb04527d554d38c101447fd` then
+`bash scripts/fin/compose-smoke.sh 866ed5e1b7e98ae8eeb04527d554d38c101447fd`
+in the same locked verification copy with the updated sources.
+
+| Criterion | Result |
+| --- | --- |
+| 20 readers, 60 seconds, DB p95 <500 ms | Pass in all four corrected trials; worst 136.16 ms |
+| Errors <1% | Pass, zero throughout |
+| API + indexer memory ≤512 MiB | Pass, largest combined sample 179.81 MiB |
+| Cached p95 / live RPC | Not applicable to this DB workload |
+| Build, format, Ruff, strict mypy, ABI/OpenAPI | Passed |
+| Contracts, financial invariants, gas | 38 passed, 16,384 invariant calls without revert, snapshot matched |
+| Contract coverage | 96.07% lines / 87.90% branches, pass |
+| Python, pinned accounting and replay | 52 passed, seven opt-in skips covered separately; 22 fixture tests and two fresh E2Es passed |
+| Compose | Fresh build, migration, ingestion, ownership, single writer, shutdown, persistence, RPC recovery, restore and load passed |
+| Hosted CI / release-only checks | Hosted workflow not run; backend line coverage and Slither not remeasured. No public release assessment. |
+
+No remaining Task 13 blocker on this host. Stop pending separate assignment.
+
+## Task 13 — Packaging and CI
+
+[Compose](../../infrastructure/compose.yaml) runs a one-shot migration and
+registration job, a single indexer, a read-only API and an optional loopback
+Anvil. The [image](../../infrastructure/Dockerfile) uses digest-pinned bases,
+locked dependencies and UID/GID 10001; the runtime manifest, ABIs and build
+artifacts are mounted read-only. The indexer now handles SIGTERM/SIGINT by
+finishing its current polling cycle and releasing the writer lock.
+See the [operations guide](operations.md) and [environment template](../../infrastructure/.env.example)
+for safe startup, inspection, shutdown, restart and online backup/restore.
+
+### Local regression and CI
+
+- Read Task 06–12 deployment, persistence, gateway, indexer and verification
+  artifacts. Before editing, reran the Task 12 launcher on fresh Anvil: passed
+  (40.08 s), in addition to the two accepted runs below.
+- On Ubuntu 24.04 WSL, in the disposable Task 12 source archive with Task 13
+  changes copied in, ran `bash scripts/fin/ci.sh 866ed5e1b7e98ae8eeb04527d554d38c101447fd`.
+  Forge build/format and 38 tests passed; seeded accounting invariant ran
+  16,384 calls with no reverts; gas snapshot passed. Contract coverage was
+  96.07% lines and 87.90% branches. Python: 51 passed, 7 opt-in skips covered
+  by the separate Anvil executions (gateway 7, ingestion 8, projection 2,
+  API 3, analytics 2, and the two full E2E runs at 44.14 and 48.90 s).
+  Ruff, strict mypy (36 files), published ABI and OpenAPI drift checks passed.
+  Also ran `uv build --offline` in backend: sdist and wheel passed.
+- The scoped [GitHub Actions workflow](../../.github/workflows/fin-backend.yml)
+  runs locked bootstrap, the above regressions and the Compose smoke/load
+  suite. Verified commands locally only; no hosted run was triggered or observed.
+
+### Infrastructure acceptance
+
+Ran `docker compose -f infrastructure/compose.yaml --profile local config --quiet`,
+`docker compose -f infrastructure/compose.yaml build`, and the full
+[smoke script](../../scripts/fin/compose-smoke.sh) in WSL using Docker 29.1.3
+and Compose 2.40.3. The final smoke used `FIN_API_PORT=18682 FIN_ANVIL_PORT=18687`
+and the same source SHA as above. It created a fresh Compose project with
+isolated database and chain volumes. The Windows CLI could validate the
+configuration but had no daemon, so runtime verification used WSL Engine.
+
+| Criterion | Evidence |
+| --- | --- |
+| Compose, images, secrets and ownership | Config and digest-pinned builds passed. The API and indexer ran as UID 10001, DB owned by that UID, API write refused by its mount. Image excludes the local environment, manifests, tests and checkout metadata; Anvil startup logs disabled. |
+| Initialization, startup order, readiness and ingestion | Fresh migration and registration completed before API/indexer startup. Fresh deployment reached setup block 15; a real faucet transaction was indexed at block 16 and returned by the activity API. |
+| Single writer and graceful shutdown | Second writer rejected with the SQLite lock diagnostic. Indexer exited zero; Uvicorn reported complete lifespan shutdown. |
+| Persistence and RPC recovery | API and indexer restarted against the same volume and returned the same indexed response. Stopping Anvil yielded readiness 503 and stale overview; restarting it restored the same canonical snapshot. |
+| Backup/restore | Online backup restored to a new DB at the verified height. Restore rejected an existing destination. |
+
+Found and corrected two packaging/verification issues in the smoke runs:
+Uvicorn re-raises SIGTERM after graceful shutdown, so the check now accepts
+143 only with the shutdown-complete log; the initial Anvil state mount was
+root-owned, so dumps silently failed under the image's UID 1000. The named
+volume now seeds from the Foundry-owned home, retains historical state, and
+the smoke test requires a non-empty dump before testing RPC restart.
+With ownership fixed but historical snapshots disabled, Anvil retained the
+head but rejected pinned historical reads. Enabling
+`--preserve-historical-states` resolved it. The full functional smoke then
+passed at block 16, hash
+`0x390177fb68c3dc00671b7a2264772f889f3f17bdc60872e58947687d7abe4e15`.
+Failed-run logs/volumes were retained for diagnosis. No contract, financial
+logic or API schema changes.
+
+### Load target and remaining gate
+
+Warm Ubuntu 24.04.4 WSL2 on Intel i7-1255U, 2 visible logical CPUs and
+1,904 MiB RAM. Both trials used 20 concurrent readers for 60 s against the
+DB-backed protocol overview; neither includes live RPC latency.
+
+| Criterion | Smoke | Isolated warm retry |
+| --- | ---: | ---: |
+| Readers / duration | 20 / 60 s | 20 / 60 s |
+| Requests / errors (target <1%) | 3,002 / 0 — pass | 3,796 / 0 — pass |
+| DB p95 (target <500 ms) | 674.12 ms — **miss** | 510.57 ms — **miss** |
+| Combined API/indexer RAM (target 512 MiB) | Not sampled after failed load assertion | 178.8 MiB after load — pass (sample, not peak) |
+
+Retried on the same recovered stack with
+`uv run --directory backend --offline --locked ../scripts/fin/load.py 18682`;
+then sampled with `docker stats --no-stream`. The smoke driver returned 1
+on latency and retained its isolated project and logs
+(`/tmp/fin-compose-smoke-history.log`, `/tmp/fin-warm-load.log` in WSL).
+Task 13 implementation and functional acceptance are complete; the DB
+latency target remains unmet on this host. No threshold was relaxed.
+Next safe action: investigate DB-backed latency or remeasure on the intended
+runner; no Task 14 started.
+
+Task 13 does not invoke the full release gate. For Blueprint §8, contract
+coverage thresholds, financial regression, drift, E2E/recovery and functional
+Compose smoke were verified as above. Backend line coverage and Slither/security
+triage were not rerun; no release or audit claim. The separate cached-response
+latency target is not applicable to the DB-backed endpoint measured here.
+
+## Task 12 — acceptance rerun, 2026-12-31
+
+Reused the existing launcher and extended [test_e2e.py](../../backend/tests/test_e2e.py).
+At each audit both wallets' paid and unpaid amounts by pool now match pinned
+budgets, positions and referral credits, including portfolio and overview totals.
+The reference accrual and referral oracles independently check carry through
+partial exit and expiry. Duplicate referral payout and non-owner withdrawal
+reverted without logs. Other edits: this record and [frontend status](../frontend-status.md).
+
+Used a disposable WSL archive of HEAD (including backend-plan/vectors.json),
+with the updated test copied in after prerequisites. Ran the reproduction
+commands below with `sha=866ed5e1b7e98ae8eeb04527d554d38c101447fd`, using
+`bash scripts/fin/dev.sh bootstrap`, then `uv sync --offline --locked` in backend
+and `forge build` in contracts. Pinned versions as below. No new dependencies.
+
+- Prerequisites passed: gateway 7, ingestion 8, projection 2, API 3, analytics 2;
+  deployment recovery/idempotence and chain, address and ABI rejection passed.
+  Includes atomic rollback, duplicate prevention, namespace isolation, deep
+  recovery, pagination, errors, daily analytics, points, performance and CSV.
+- Dev check passed: 38 Forge, 51 Python with seven opt-in skips covered separately.
+  Seeded financial suite, 256 × 64 invariant (zero reverts), gas snapshot,
+  Forge format/build and coverage (96.07% lines, 87.90% branches) passed.
+  Ruff lint/format and strict mypy passed on 34 files; offline sdist/wheel,
+  OpenAPI drift test and served schema equality passed.
+- Initial faucet receipt timed out after 10 s; WSL evidence retained at
+  `/tmp/fin-e2e-14obznux`. Cause undetermined. No changed timeout or retries
+  inside the test. Two subsequent fresh runs passed all seven audits each,
+  including branch replacement, RPC outage/stale readiness, restart and rebuild.
+
+| Run | Block 39 hash at sync, recovery and replay | pytest |
+| --- | --- | ---: |
+| 1 | `0x15b350c5be98405b0522b6d051f6a7cc489b5ddc8b0e053ee25ee07f320c56cc` | 54.75 s |
+| 2 | `0x889f539b758f36ce41568dea62cb8495c0d234efbc8e5f82f099d5f2dcc347ca` | 48.41 s |
+
+Both: 52 logs, 20 FIN principal, raw staking/referral paid
+800190728056823946 / 9405124302384. Task 12 accepted; no confirmed production
+defect or blocker. Exhaustion is unreachable under the funded bounds below.
+Slither and release-only gates were not rerun. Stop pending separate assignment.
+
+## Task 12 — Cross-stack acceptance (original run)
 
 Added the [isolated launcher](../../scripts/fin/e2e.py) and
 [process-level integration test](../../backend/tests/test_e2e.py).

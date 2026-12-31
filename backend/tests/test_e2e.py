@@ -15,6 +15,7 @@ from contextlib import contextmanager
 
 import httpx
 import pytest
+from reference.model import accrue, referral
 from web3 import Web3
 from web3.types import RPCEndpoint
 
@@ -240,6 +241,12 @@ def test_cross_stack() -> None:
                 ]
             overview = get("protocol/overview")
             pools = get("pools")
+            budgets = {p["poolId"]: p["budget"] for p in pools}
+            assert set(budgets) == {"flexible", "locked"}
+            for field in ("stakingPaidRaw", "referralPaidRaw"):
+                assert overview[field] == str(
+                    sum(int(b[field]) for b in budgets.values())
+                )
             total = 0
             for pool in pools:
                 role = pool["poolId"]
@@ -273,6 +280,33 @@ def test_cross_stack() -> None:
                 balances = get(base + "/portfolio")["balances"]
                 assert balances["availableRaw"] == str(pin.balance(wallet))
                 positions = get(base + "/positions")["items"]
+                rewards = {r["poolId"]: r for r in get(base + "/rewards")}
+                assert rewards.keys() == budgets.keys()
+                credit_total = 0
+                for role, budget in budgets.items():
+                    credit = pin.referral_credit(role, wallet)
+                    credit_total += credit
+                    # Only Bob claims staking rewards; only Alice is a referrer.
+                    assert rewards[role] == {
+                        "poolId": role,
+                        "stakingPaidRaw": budget["stakingPaidRaw"]
+                        if wallet == bob
+                        else "0",
+                        "stakingUnclaimedRaw": str(
+                            sum(
+                                int(p["earnedRaw"])
+                                for p in positions
+                                if p["poolId"] == role
+                            )
+                        ),
+                        "referralPaidRaw": budget["referralPaidRaw"]
+                        if wallet == alice
+                        else "0",
+                        "referralUnclaimedRaw": str(credit),
+                    }
+                    if wallet == alice:
+                        assert budget["referralOutstandingRaw"] == str(credit)
+                assert balances["claimableReferralRaw"] == str(credit_total)
                 assert len(positions) == (1 if wallet == alice else 2)
                 for pos in positions:
                     role = pos["poolId"]
@@ -346,12 +380,14 @@ def test_cross_stack() -> None:
         closed = next(
             p for p in get(user + "/positions")["items"] if p["poolId"] == "flexible"
         )
-        reward = (100 * UNIT + 1) * 500 * 302 // 315360000000
+        reward, _ = accrue(100 * UNIT + 1, 500, 302, 0)
         assert closed["status"] == "CLOSED" and closed["earnedRaw"] == str(reward)
         send(bob, flex.claim(2), 311)
         send(bob, flex.claim(2), 312, reject=True)
         send(alice, flex.claimReferralRewards(), 313)
         send(alice, lock.claimReferralRewards(), 314)
+        send(alice, lock.claimReferralRewards(), 315, reject=True)
+        send(alice, lock.withdraw(1, 10 * UNIT), 316, reject=True)
         send(alice, faucet.claim(), 86400)
         end = flex.getPoolConfig().call()[8] - start
         send(alice, flex.stake(10 * UNIT, ZERO), end, reject=True)
@@ -364,8 +400,16 @@ def test_cross_stack() -> None:
             100 * UNIT * 86400
         )
         assert get(user + "/points")["totalPoints"] == str(expected_points)
+        early, carry = accrue(200 * UNIT, 800, 91, 0)
+        before_exit, carry = accrue(200 * UNIT, 800, 209, carry)
+        after_exit, _ = accrue(10 * UNIT, 800, seconds, carry)
+        first_credit, referral_carry = referral(early, 0)
+        remaining, _ = referral(before_exit + after_exit, referral_carry)
+        assert get(ref + "/portfolio")["balances"]["claimableReferralRaw"] == str(
+            remaining
+        )
         assert get("protocol/overview")["stakingPaidRaw"] == str(
-            reward + locked_time * 800 // 315360000000
+            reward + early + before_exit + after_exit
         )
         assert get("protocol/overview")["principalTvlRaw"] == str(20 * UNIT)
         assert get(ref + "/portfolio")["balances"]["availableRaw"] == str(
@@ -374,7 +418,7 @@ def test_cross_stack() -> None:
         assert all(pool["currentAprBps"] == 0 for pool in get("pools"))
         assert get(ref + "/referrals")["directUsers"] == 1
         assert get("protocol/overview")["referralPaidRaw"] == str(
-            reward // 10 + (200 * UNIT * 800 * 91 // 315360000000) // 10
+            referral(reward, 0)[0] + first_credit
         )
         activity = get(user + "/activity")["items"]
         exported = client.get("/api/v1/" + user + "/activity.csv").raise_for_status()

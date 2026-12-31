@@ -1,12 +1,17 @@
 # Frontend Project Status
 
+FIN Backend Task 13 packages the existing backend without frontend changes.
+The [performance follow-up](fin-backend/status.md) preserves the HTTP contract.
+See the [local operations guide](fin-backend/operations.md).
+
 Publication preparation: removed the two generated Next.js audit and
 quarantine trees from the Git index without deleting local files. Added
 ignore rules and LF normalization. Frontend behavior is unchanged.
 The existing history still contains a 132,537,868-byte Turbopack cache
 blob; index cleanup does not remove the GitHub publication blocker.
 
-FIN Backend Task 12 exercised the existing HTTP contract on local Anvil.
+FIN Backend Task 12 rechecked the existing HTTP contract on local Anvil,
+including per-wallet staking payouts and outstanding referral balances.
 No frontend implementation changes. See [verification](fin-backend/status.md).
 
 FIN Backend Task 11 added analytics endpoints without changing frontend

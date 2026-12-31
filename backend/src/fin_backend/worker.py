@@ -5,6 +5,7 @@ import logging
 import time
 from contextlib import nullcontext
 from collections.abc import Callable
+from threading import Event as StopEvent
 from typing import Any
 from sqlalchemy import select, text
 from sqlalchemy.engine import Connection, Engine
@@ -260,12 +261,13 @@ def run(
     once: bool,
     rebuild: bool = False,
     factory: Callable[[Settings], Gateway] = Web3Gateway,
+    stop: StopEvent | None = None,
 ) -> None:
     manifest = Manifest.model_validate_json(settings.manifest.read_bytes())
     namespace = Namespace.of(manifest)
     with writer(settings) as engine:
         ingestor = None
-        while True:
+        while stop is None or not stop.is_set():
             try:
                 if ingestor is None:
                     gateway = factory(settings)
@@ -292,4 +294,7 @@ def run(
                 ingestor = None
             if once:
                 return
-            time.sleep(30)
+            if stop is None:
+                time.sleep(30)
+            else:
+                stop.wait(30)

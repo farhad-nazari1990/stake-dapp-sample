@@ -3,6 +3,8 @@
 import argparse
 import json
 import logging
+import signal
+from threading import Event
 
 from fin_backend.database import DatabaseError, migrate, reader, writer
 from fin_backend.deployment import DeploymentError, Manifest, encoded
@@ -70,7 +72,22 @@ def main() -> None:
             )
             return
         if args.action in ("sync", "poll", "rebuild"):
-            run(settings, once=args.action != "poll", rebuild=args.action == "rebuild")
+            stop = None
+            if args.action == "poll":
+                stopping = Event()
+
+                def request_stop(_signum: int, _frame: object) -> None:
+                    stopping.set()
+
+                signal.signal(signal.SIGTERM, request_stop)
+                signal.signal(signal.SIGINT, request_stop)
+                stop = stopping
+            run(
+                settings,
+                once=args.action != "poll",
+                rebuild=args.action == "rebuild",
+                stop=stop,
+            )
             return
         gateway = Web3Gateway(settings)
         if args.action == "register":
